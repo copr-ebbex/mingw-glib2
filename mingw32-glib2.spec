@@ -6,7 +6,7 @@
 
 Name:           mingw32-glib2
 Version:        2.19.5
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -34,6 +34,9 @@ BuildRequires:  glib2-devel
 
 # These are required for the glib-i386-atomic patch.
 BuildRequires:  autoconf, automake, libtool, gettext-devel, gtk-doc
+
+Requires:       pkgconfig
+
 
 %description
 MinGW Windows Glib2 library.
@@ -117,6 +120,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Jan 30 2009 Richard W.M. Jones <rjones@redhat.com> - 2.19.5-3
+- Requires pkgconfig.
+
 * Fri Jan 23 2009 Richard W.M. Jones <rjones@redhat.com> - 2.19.5-2
 - Rebase to native Fedora version 2.19.5.
 - Use _smp_mflags.
