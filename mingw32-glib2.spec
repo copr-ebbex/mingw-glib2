@@ -5,8 +5,8 @@
 %define __find_provides %{_mingw32_findprovides}
 
 Name:           mingw32-glib2
-Version:        2.19.5
-Release:        5%{?dist}
+Version:        2.19.10
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -117,8 +117,9 @@ rm -rf $RPM_BUILD_ROOT/build_static
 
 rm -f $RPM_BUILD_ROOT/%{_mingw32_libdir}/charset.alias
 
-# Remove manpages which duplicate Fedora native.
+# Remove the gtk-doc documentation and manpages which duplicate Fedora native
 rm -rf $RPM_BUILD_ROOT%{_mingw32_mandir}
+rm -rf $RPM_BUILD_ROOT%{_mingw32_datadir}/gtk-doc
 
 %find_lang glib20
 
@@ -168,9 +169,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_mingw32_datadir}/aclocal/glib-2.0.m4
 %{_mingw32_datadir}/aclocal/glib-gettext.m4
 %{_mingw32_datadir}/glib-2.0/
-%{_mingw32_datadir}/gtk-doc/html/gio/
-%{_mingw32_datadir}/gtk-doc/html/glib/
-%{_mingw32_datadir}/gtk-doc/html/gobject/
 
 %files static
 %defattr(-,root,root,-)
@@ -181,6 +179,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_mingw32_libdir}/libgthread-2.0.a
 
 %changelog
+* Thu Mar 5 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.19.10-1
+- Update to 2.19.10
+- Dropped the gtk-doc documentation as it's identical to the base glib2 package
+
 * Wed Feb 25 2009 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.19.5-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_11_Mass_Rebuild
 
