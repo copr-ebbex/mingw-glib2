@@ -16,6 +16,9 @@ URL:            http://www.gtk.org
 Source0:        http://download.gnome.org/sources/glib/2.21/glib-%{version}.tar.bz2
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
+# Git commit 854a43a3cd5cb8cc97b66d6f8f661e2a7096acda
+Patch0:         glib2-mingw-uih-header-compile-fix.patch
+
 BuildArch:      noarch
 
 BuildRequires:  mingw32-filesystem >= 52
@@ -51,6 +54,7 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p1
 
 
 %build
