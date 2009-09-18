@@ -7,7 +7,7 @@
 
 Name:           mingw32-glib2
 Version:        2.21.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -176,6 +176,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Fri Sep 18 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.21.6-2
+- Rebuild because of broken mingw32-gcc/mingw32-binutils
+
 * Sat Sep  5 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.21.6-1
 - Update to 2.21.6
 
