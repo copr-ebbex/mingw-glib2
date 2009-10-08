@@ -6,7 +6,7 @@
 %define __debug_install_post %{_mingw32_debug_install_post}
 
 Name:           mingw32-glib2
-Version:        2.22.0
+Version:        2.22.2
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -179,7 +179,10 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
-* Wed Sep 23 2009 Erik van Pienbroek <epienbro@fedoraproject.org. - 2.22.0-1
+* Fri Oct  9 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.22.2-1
+- Update to 2.22.2
+
+* Wed Sep 23 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.22.0-1
 - Update to 2.22.0
 
 * Fri Sep 18 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.21.6-2
