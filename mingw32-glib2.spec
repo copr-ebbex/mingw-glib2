@@ -6,7 +6,7 @@
 %define __debug_install_post %{_mingw32_debug_install_post}
 
 Name:           mingw32-glib2
-Version:        2.23.0
+Version:        2.23.2
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -134,6 +134,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mingw32_bindir}/glib-gettextize
 %{_mingw32_bindir}/glib-mkenums
 %{_mingw32_bindir}/gobject-query.exe
+%{_mingw32_bindir}/gio-querymodules.exe
 %{_mingw32_bindir}/gspawn-win32-helper-console.exe
 %{_mingw32_bindir}/gspawn-win32-helper.exe
 %{_mingw32_bindir}/libgio-2.0-0.dll
@@ -159,7 +160,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_mingw32_libdir}/libgthread-2.0.dll.a
 %{_mingw32_libdir}/libgthread-2.0.la
 %{_mingw32_libdir}/pkgconfig/gio-2.0.pc
-%{_mingw32_libdir}/pkgconfig/gio-unix-2.0.pc
 %{_mingw32_libdir}/pkgconfig/glib-2.0.pc
 %{_mingw32_libdir}/pkgconfig/gmodule-2.0.pc
 %{_mingw32_libdir}/pkgconfig/gmodule-export-2.0.pc
@@ -180,6 +180,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Sun Jan 31 2010 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.23.2-1
+- Update to 2.23.2
+
 * Wed Dec  2 2009 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.23.0-1
 - Update to 2.23.0
 - Added BR: mingw32-zlib
