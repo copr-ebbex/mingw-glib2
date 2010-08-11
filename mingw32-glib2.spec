@@ -7,7 +7,7 @@
 
 Name:           mingw32-glib2
 Version:        2.25.12
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -180,6 +180,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Aug 11 2010 David Malcolm <dmalcolm@redhat.com> - 2.25.12-2
+- recompiling .py files against Python 2.7 (rhbz#623338)
+
 * Thu Aug  5 2010 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.25.12-1
 - update to 2.25.12
 
