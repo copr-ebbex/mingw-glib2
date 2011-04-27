@@ -7,7 +7,7 @@
 
 Name:           mingw32-glib2
 Version:        2.28.6
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -62,10 +62,6 @@ Static version of the MinGW Windows GLib2 library.
 
 
 %build
-# Make sure that libtool doesn't complain that it can't find
-# the 'real file for library -lintl'
-export lt_cv_deplibs_check_method="pass_all"
-
 # GLib can't build static and shared libraries in one go, so we
 # build GLib twice here
 mkdir build_static
@@ -139,16 +135,6 @@ rm -rf $RPM_BUILD_ROOT%{_mingw32_datadir}/gtk-doc
 # Bash-completion files aren't interesting for mingw32
 rm -rf $RPM_BUILD_ROOT%{_mingw32_sysconfdir}/bash_completion.d
 
-# The libtool files refer to libintl while they shouldn't
-# Drop this reference manually
-find $RPM_BUILD_ROOT -name \*.la -exec sed -i s@' -lintl'@@ {} \;
-
-# Let binaries depending on GLib link against libproxy-intl in a way that libtool doesn't refuse
-sed -i s@"inherited_linker_flags=''"@"inherited_linker_flags='-Wl,%{_mingw32_libdir}/libintl.a -Wl,--exclude-libs=libintl.a -lkernel32 -lmsvcrt'"@ $RPM_BUILD_ROOT%{_mingw32_libdir}/libglib-2.0.la
-
-# Make the pkgconfig LDFLAGS libtool-friendly (as libintl it's a soft dependency now)
-sed -i s/"-lintl"/"-Wl,-lintl"/ $RPM_BUILD_ROOT%{_mingw32_libdir}/pkgconfig/glib-2.0.pc
-
 %find_lang glib20
 
 
@@ -214,6 +200,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Apr 27 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.28.6-2
+- Dropped the proxy-libintl pieces
+
 * Sat Apr 23 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.28.6-1
 - Update to 2.28.6
 - Dropped the ugly build hack as it isn't needed anymore (the
