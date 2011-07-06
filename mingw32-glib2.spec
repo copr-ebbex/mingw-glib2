@@ -7,7 +7,7 @@
 
 Name:           mingw32-glib2
 Version:        2.28.6
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -24,7 +24,7 @@ BuildRequires:  mingw32-filesystem >= 52
 BuildRequires:  mingw32-gcc
 BuildRequires:  mingw32-binutils
 BuildRequires:  mingw32-dlfcn
-BuildRequires:  mingw32-iconv
+BuildRequires:  mingw32-win-iconv
 BuildRequires:  mingw32-gettext
 BuildRequires:  mingw32-zlib
 
@@ -200,6 +200,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Wed Jul 06 2011 Kalev Lember <kalevlember@gmail.com> - 2.28.6-4
+- Rebuilt against win-iconv
+
 * Thu Apr 28 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.28.6-3
 - Own the folders %%{_mingw32_libdir}/gio and %%{_mingw32_libdir}/gio/modules
 - Dropped the .def files as they aren't useful for other binaries
