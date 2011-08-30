@@ -6,8 +6,8 @@
 %define __debug_install_post %{_mingw32_debug_install_post}
 
 Name:           mingw32-glib2
-Version:        2.29.10
-Release:        2%{?dist}
+Version:        2.29.18
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -141,7 +141,7 @@ rm -f $RPM_BUILD_ROOT%{_mingw32_libdir}/*.def
 
 # The gdbus-codegen pieces are already in the native glib2 package
 rm -f $RPM_BUILD_ROOT%{_mingw32_bindir}/gdbus-codegen
-rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-codegen
+rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-2.0
 
 %find_lang glib20
 
@@ -205,6 +205,9 @@ rm -rf $RPM_BUILD_ROOT
 
 
 %changelog
+* Tue Aug 30 2011 Kalev Lember <kalevlember@gmail.com> - 2.29.18-1
+- Update to 2.29.18
+
 * Sun Jul 10 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.29.10-2
 - Dropped the gdbus-codegen pieces as they match the native glib2 package
 
