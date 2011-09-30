@@ -3,7 +3,7 @@
 %define __debug_install_post %{_mingw32_debug_install_post}
 
 Name:           mingw32-glib2
-Version:        2.29.18
+Version:        2.30.0
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -193,6 +193,9 @@ rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-2.0
 
 
 %changelog
+* Fri Sep 30 2011 Kalev Lember <kalevlember@gmail.com> - 2.30.0-1
+- Update to 2.30.0
+
 * Tue Aug 30 2011 Kalev Lember <kalevlember@gmail.com> - 2.29.18-1
 - Update to 2.29.18
 
