@@ -3,7 +3,7 @@
 %define __debug_install_post %{_mingw32_debug_install_post}
 
 Name:           mingw32-glib2
-Version:        2.30.1
+Version:        2.31.2
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -13,6 +13,9 @@ URL:            http://www.gtk.org
 # first two digits of version
 %define release_version %(echo %{version} | awk -F. '{print $1"."$2}')
 Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%{version}.tar.xz
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=664559
+Patch0:         glib-2.31.2-fix-win32-compilation.patch
 
 BuildArch:      noarch
 
@@ -47,6 +50,7 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p0
 
 
 %build
@@ -184,6 +188,9 @@ rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-2.0
 
 
 %changelog
+* Tue Nov 22 2011 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.31.2-1
+- Update to 2.31.2
+
 * Tue Oct 18 2011 Kalev Lember <kalevlember@gmail.com> - 2.30.1-1
 - Update to 2.30.1
 
