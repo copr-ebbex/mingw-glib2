@@ -3,7 +3,7 @@
 %define __debug_install_post %{_mingw32_debug_install_post}
 
 Name:           mingw32-glib2
-Version:        2.31.8
+Version:        2.31.16
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -28,7 +28,7 @@ BuildRequires:  mingw32-zlib
 # Native version required for msgfmt use in build
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
-BuildRequires:  glib2-devel
+BuildRequires:  glib2-devel >= 2.31.14
 
 %description
 MinGW Windows Glib2 library.
@@ -133,12 +133,14 @@ rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-2.0
 
 %files -f glib20.lang
 %{_mingw32_bindir}/gdbus.exe
+%{_mingw32_bindir}/gio-querymodules.exe
+%{_mingw32_bindir}/glib-compile-resources.exe
 %{_mingw32_bindir}/glib-compile-schemas.exe
 %{_mingw32_bindir}/glib-genmarshal.exe
 %{_mingw32_bindir}/glib-gettextize
 %{_mingw32_bindir}/glib-mkenums
 %{_mingw32_bindir}/gobject-query.exe
-%{_mingw32_bindir}/gio-querymodules.exe
+%{_mingw32_bindir}/gresource.exe
 %{_mingw32_bindir}/gsettings.exe
 %{_mingw32_bindir}/gspawn-win32-helper-console.exe
 %{_mingw32_bindir}/gspawn-win32-helper.exe
@@ -184,6 +186,9 @@ rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-2.0
 
 
 %changelog
+* Tue Feb 07 2012 Kalev Lember <kalevlember@gmail.com> - 2.31.16-1
+- Update to 2.31.16
+
 * Thu Jan 12 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.31.8-1
 - Update to 2.31.8
 
