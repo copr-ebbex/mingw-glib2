@@ -4,7 +4,7 @@
 
 Name:           mingw32-glib2
 Version:        2.31.16
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -186,6 +186,9 @@ rm -rf $RPM_BUILD_ROOT%{_mingw32_libdir}/gdbus-2.0
 
 
 %changelog
+* Mon Feb 27 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.31.16-2
+- Rebuild against the mingw-w64 toolchain
+
 * Tue Feb 07 2012 Kalev Lember <kalevlember@gmail.com> - 2.31.16-1
 - Update to 2.31.16
 
