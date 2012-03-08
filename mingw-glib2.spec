@@ -14,6 +14,9 @@ URL:            http://www.gtk.org
 %define release_version %(echo %{version} | awk -F. '{print $1"."$2}')
 Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%{version}.tar.xz
 
+# http://bugzilla.gnome.org/671676
+Patch0:         glib-use-correct-glib-genmarshal-when-cross-compiling.patch
+
 BuildArch:      noarch
 
 BuildRequires:  mingw32-filesystem >= 68
@@ -28,6 +31,9 @@ BuildRequires:  mingw32-zlib
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.31.14
+
+# Needed for the patch
+BuildRequires:  autoconf automake libtool
 
 %description
 MinGW Windows Glib2 library.
@@ -52,6 +58,8 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p0
+autoreconf -i --force
 
 
 %build
