@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.31.20
-Release:        2%{?dist}
+Version:        2.32.0
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -11,9 +11,6 @@ URL:            http://www.gtk.org
 # first two digits of version
 %define release_version %(echo %{version} | awk -F. '{print $1"."$2}')
 Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%{version}.tar.xz
-
-# http://bugzilla.gnome.org/671676
-Patch0:         glib-use-correct-glib-genmarshal-when-cross-compiling.patch
 
 BuildArch:      noarch
 
@@ -37,9 +34,6 @@ BuildRequires:  mingw64-zlib
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.31.20
-
-# Needed for the patch
-BuildRequires:  autoconf automake libtool
 
 %description
 MinGW Windows Glib2 library.
@@ -80,8 +74,6 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
-%patch0 -p0
-autoreconf -i --force
 
 
 %build
@@ -260,6 +252,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Mar 26 2012 Kalev Lember <kalevlember@gmail.com> - 2.32.0-1
+- Update to 2.32.0
+- Dropped upstreamed patch
+
 * Sat Mar 10 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.31.20-2
 - Added win64 support
 
