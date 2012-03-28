@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.32.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -11,6 +11,8 @@ URL:            http://www.gtk.org
 # first two digits of version
 %define release_version %(echo %{version} | awk -F. '{print $1"."$2}')
 Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%{version}.tar.xz
+# Already upstreamed
+Patch0:         0001-configure-Fix-alignment-tests-when-cross-compiling.patch
 
 BuildArch:      noarch
 
@@ -34,6 +36,9 @@ BuildRequires:  mingw64-zlib
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.31.20
+
+# Needed for the patch
+BuildRequires:  autoconf automake libtool
 
 %description
 MinGW Windows Glib2 library.
@@ -74,6 +79,8 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p1 -b .alignof
+autoreconf -i --force
 
 
 %build
@@ -252,6 +259,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Wed Mar 28 2012 Kalev Lember <kalevlember@gmail.com> - 2.32.0-2
+- Add a patch to fix alignment tests when cross compiling
+
 * Mon Mar 26 2012 Kalev Lember <kalevlember@gmail.com> - 2.32.0-1
 - Update to 2.32.0
 - Dropped upstreamed patch
