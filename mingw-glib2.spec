@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.32.1
+Version:        2.32.2
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -11,8 +11,6 @@ URL:            http://www.gtk.org
 # first two digits of version
 %define release_version %(echo %{version} | awk -F. '{print $1"."$2}')
 Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%{version}.tar.xz
-Patch0:         0001-tests-fileutils-Fix-Windows-build.patch
-Patch1:         0002-Only-build-gmenumodel-test-on-unix.patch
 
 BuildArch:      noarch
 
@@ -36,9 +34,6 @@ BuildRequires:  mingw64-zlib
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.31.20
-
-# Needed for the patch
-BuildRequires:  autoconf automake libtool
 
 %description
 MinGW Windows Glib2 library.
@@ -79,9 +74,6 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
-%patch0 -p1 -b .ETXTBSY
-%patch1 -p1 -b .gmenumodel
-autoreconf -i --force
 
 
 %build
@@ -260,6 +252,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue May 01 2012 Kalev Lember <kalevlember@gmail.com> - 2.32.2-1
+- Update to 2.32.2
+- Dropped upstreamed patches
+
 * Sat Apr 14 2012 Kalev Lember <kalevlember@gmail.com> - 2.32.1-1
 - Update to 2.32.1
 - Dropped an upstreamed patch
