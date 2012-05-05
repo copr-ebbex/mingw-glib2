@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.32.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -34,6 +34,10 @@ BuildRequires:  mingw64-zlib
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.31.20
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=675516
+Patch0:         0001-Don-t-start-a-DBus-server-when-built-as-static-lib.patch
+
 
 %description
 MinGW Windows Glib2 library.
@@ -74,6 +78,7 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p1
 
 
 %build
@@ -252,6 +257,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sat May 05 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.32.2-2
+- Fix compile failure while building static library (GNOME BZ #675516)
+
 * Tue May 01 2012 Kalev Lember <kalevlember@gmail.com> - 2.32.2-1
 - Update to 2.32.2
 - Dropped upstreamed patches
