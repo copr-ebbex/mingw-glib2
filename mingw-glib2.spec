@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.33.10
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -38,13 +38,16 @@ BuildRequires:  glib2-devel >= 2.31.20
 # https://bugzilla.gnome.org/show_bug.cgi?id=675516
 Patch0:         0001-Don-t-start-a-DBus-server-when-built-as-static-lib.patch
 
+# https://bugzilla.gnome.org/show_bug.cgi?id=674214
+Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
+
 
 %description
 MinGW Windows Glib2 library.
 
 # Win32
 %package -n mingw32-glib2
-Summary:         MinGW Windows zlib compression library for the win32 target
+Summary:         MinGW Windows Glib2 library for the win32 target
 
 %description -n mingw32-glib2
 MinGW Windows Glib2 library.
@@ -59,7 +62,7 @@ Static version of the MinGW Windows GLib2 library.
 
 # Win64
 %package -n mingw64-glib2
-Summary:         MinGW Windows zlib compression library for the win32 target
+Summary:         MinGW Windows Glib2 library for the win64 target
 
 %description -n mingw64-glib2
 MinGW Windows Glib2 library.
@@ -79,6 +82,7 @@ Static version of the MinGW Windows GLib2 library.
 %prep
 %setup -q -n glib-%{version}
 %patch0 -p1
+%patch1 -p1
 
 
 %build
@@ -257,6 +261,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Aug 27 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.33.10-2
+- Use CreateFile on Win32 to make sure g_unlink always works (GNOME BZ #674214)
+- Fixed typo's in description
+
 * Sat Aug 25 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.33.10-1
 - Update to 2.33.10
 
