@@ -151,7 +151,7 @@ index 6d763e1..c1d072f 100644
 +
    return retval;
  #else
-   return open (filename, flags, mode);
+   int fd;
 @@ -248,6 +355,8 @@ g_creat (const gchar *filename,
  	 int          mode)
  {

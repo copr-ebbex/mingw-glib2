@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.33.10
-Release:        2%{?dist}
+Version:        2.34.0
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -40,6 +40,9 @@ Patch0:         0001-Don-t-start-a-DBus-server-when-built-as-static-lib.patch
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
+
+# https://bugzilla.gnome.org/show_bug.cgi?id=684145
+Patch2:         glib-build-dbus-proxy-testcase-only-on-unix.patch
 
 
 %description
@@ -83,6 +86,7 @@ Static version of the MinGW Windows GLib2 library.
 %setup -q -n glib-%{version}
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 
 %build
@@ -261,6 +265,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Fri Oct  5 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.34.0-1
+- Update to 2.34.0
+
 * Mon Aug 27 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.33.10-2
 - Use CreateFile on Win32 to make sure g_unlink always works (GNOME BZ #674214)
 - Fixed typo's in description
