@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.35.1
+Version:        2.35.3
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -47,9 +47,6 @@ Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=684145
 Patch2:         glib-build-dbus-proxy-testcase-only-on-unix.patch
 
-# http://git.gnome.org/browse/glib/commit/?id=2b17e797a43944e38babcac1ba02296cfd81623d
-Patch3:         glib-commit2b17e7.patch
-
 
 %description
 MinGW Windows Glib2 library.
@@ -93,7 +90,6 @@ Static version of the MinGW Windows GLib2 library.
 %patch0 -p1
 %patch1 -p1
 %patch2 -p1
-%patch3 -p1
 
 autoreconf -i --force
 
@@ -274,6 +270,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Jan  1 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.3-1
+- Update to 2.35.3
+
 * Fri Nov  9 2012 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.1-1
 - Update to 2.35.1
 
