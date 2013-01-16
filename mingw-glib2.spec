@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.35.3
-Release:        3%{?dist}
+Version:        2.35.4
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -54,9 +54,6 @@ Patch2:         glib-build-dbus-proxy-testcase-only-on-unix.patch
 # will become different than 1 and 2
 Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 
-# Resolve regression regarding linking against C++ code
-Patch4:         0d3da350c608483a12c89334638317d57449e968.patch
-
 
 %description
 MinGW Windows Glib2 library.
@@ -101,7 +98,6 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p0
-%patch4 -p1
 
 autoreconf -i --force
 
@@ -282,6 +278,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Wed Jan 16 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.4-1
+- Update to 2.35.4
+
 * Thu Jan  3 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.3-3
 - Resolve regression regarding linking against C++ code (GNOME BZ #690902)
 
