@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.35.4
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -55,6 +55,10 @@ Patch2:         glib-build-dbus-proxy-testcase-only-on-unix.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=692085
 Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 
+# Fix build failure when using gcc 4.8
+# https://bugzilla.gnome.org/show_bug.cgi?id=692079
+# Upstream commit 9e9d028
+Patch4:         commit-9e9d028.patch
 
 %description
 MinGW Windows Glib2 library.
@@ -99,14 +103,12 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p0
+%patch4 -p1
 
 autoreconf -i --force
 
 
 %build
-# Work around more strict behaviour of gcc 4.8, GNOME BZ #692079
-export MINGW64_CFLAGS="%mingw64_cflags -Wno-error=format='.*'"
-
 #GLib can't build static and shared libraries in one go, so we build GLib twice
 MINGW_BUILDDIR_SUFFIX=static %mingw_configure --disable-shared --enable-static
 MINGW_BUILDDIR_SUFFIX=shared %mingw_configure --disable-static
@@ -282,6 +284,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sun Jan 20 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.4-3
+- Replaced the gcc 4.8 workaround with a more proper fix (GNOME BZ #692079)
+
 * Sat Jan 19 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.4-2
 - Work around more strict behaviour of gcc 4.8, GNOME BZ #692079
 - Use verbose make
