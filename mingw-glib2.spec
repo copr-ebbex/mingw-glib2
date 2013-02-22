@@ -55,6 +55,8 @@ Patch2:         glib-build-dbus-proxy-testcase-only-on-unix.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=692085
 Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 
+Patch4:         glib-formatstring.patch
+
 %description
 MinGW Windows Glib2 library.
 
@@ -98,6 +100,7 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p0
+%patch4 -p0
 
 autoreconf -i --force
 
