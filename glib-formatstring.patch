@@ -12,7 +12,7 @@
 --- gio/gdbusmessage.c.orig	2013-02-22 20:07:15.294752111 +0100
 +++ gio/gdbusmessage.c	2013-02-22 20:07:55.788028585 +0100
 @@ -1384,7 +1384,7 @@
-                                 "Wanted to read %lu byte but only got %lu",
+                                 "Wanted to read %lu bytes but only got %lu",
                                  (gulong)len),
                                  (gulong)len,
 -                   (gulong)mbuf->valid_len - mbuf->pos);
