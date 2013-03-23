@@ -58,6 +58,11 @@ Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=694506
 Patch4:         glib-formatstring.patch
 
+# Prefer the use of GCC constructors over DllMain
+# This prevents having to depend on DllMain in static libraries
+# http://lists.fedoraproject.org/pipermail/fedora-mingw/2013-March/006429.html
+Patch5:         glib-prefer-constructors-over-DllMain.patch
+
 %description
 MinGW Windows Glib2 library.
 
@@ -104,6 +109,7 @@ Static version of the MinGW Windows GLib2 library.
 %patch2 -p1
 %patch3 -p0
 %patch4 -p0
+%patch5 -p0
 
 autoreconf -i --force
 
@@ -287,6 +293,8 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 * Sat Mar 23 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.9-1
 - Update to 2.35.9
 - Added R: mingw{32,64}-gettext-static to the -static subpackages
+- Prefer the use of GCC constructors over DllMain
+  This removes the DllMain symbol from the static libraries
 
 * Fri Feb 22 2013 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.35.8-1
 - update to 2.35.8
