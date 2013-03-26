@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.35.9
+Version:        2.36.0
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -290,6 +290,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Mar 26 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.36.0-1
+- Update to 2.36.0
+
 * Sat Mar 23 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.35.9-1
 - Update to 2.35.9
 - Added R: mingw{32,64}-gettext-static to the -static subpackages
