@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.36.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -35,17 +35,8 @@ BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.31.20
 
-# Needed for patch2
-BuildRequires:  autoconf automake libtool
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=675516
-Patch0:         0001-Don-t-start-a-DBus-server-when-built-as-static-lib.patch
-
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=684145
-Patch2:         glib-build-dbus-proxy-testcase-only-on-unix.patch
 
 # By default g_log_default_handler always assumes that stdout and stderr
 # are file descriptors 1 and 2. On Win32 this isn't always the case as the
@@ -104,14 +95,10 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
-%patch0 -p1
 %patch1 -p1
-%patch2 -p1
 %patch3 -p0
 %patch4 -p0
 %patch5 -p0
-
-autoreconf -i --force
 
 
 %build
@@ -290,6 +277,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Fri Mar 29 2013 Kalev Lember <kalevlember@gmail.com> - 2.36.0-2
+- Drop two patches that have been fixed upstream
+
 * Tue Mar 26 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.36.0-1
 - Update to 2.36.0
 
