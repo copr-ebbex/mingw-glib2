@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.36.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -54,6 +54,13 @@ Patch4:         glib-formatstring.patch
 # http://lists.fedoraproject.org/pipermail/fedora-mingw/2013-March/006429.html
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
+# Revert unintented ABI break on win64
+# https://bugzilla.redhat.com/show_bug.cgi?id=951588
+# https://bugzilla.gnome.org/show_bug.cgi?id=697879
+# Upstream commit b972018d6c252c4afb1375e5c4e9910e79af2e70
+Patch6:         glib-commit-b972018.patch
+
+
 %description
 MinGW Windows Glib2 library.
 
@@ -99,6 +106,7 @@ Static version of the MinGW Windows GLib2 library.
 %patch3 -p0
 %patch4 -p0
 %patch5 -p0
+%patch6 -p1
 
 
 %build
@@ -277,6 +285,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Apr 15 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.36.0-3
+- Revert unintended ABI break on win64 (RHBZ #951588, GNOME BZ #697879)
+
 * Fri Mar 29 2013 Kalev Lember <kalevlember@gmail.com> - 2.36.0-2
 - Drop two patches that have been fixed upstream
 
