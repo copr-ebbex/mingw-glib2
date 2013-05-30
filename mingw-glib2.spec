@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.37.0
+Version:        2.37.1
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -286,6 +286,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Fri May 31 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.37.1-1
+- Update to 2.37.1
+
 * Sun May  5 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.37.0-1
 - Update to 2.37.0
 
