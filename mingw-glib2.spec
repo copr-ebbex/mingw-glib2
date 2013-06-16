@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.37.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -286,6 +286,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sun Jun 16 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.37.1-2
+- Rebuild to resolve InterlockedCompareExchange regression in mingw32 libraries
+
 * Fri May 31 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.37.1-1
 - Update to 2.37.1
 
