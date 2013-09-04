@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.37.5
+Version:        2.37.7
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -45,9 +45,6 @@ Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 # will become different than 1 and 2
 # https://bugzilla.gnome.org/show_bug.cgi?id=692085
 Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
-
-# https://bugzilla.gnome.org/show_bug.cgi?id=694506
-Patch4:         glib-formatstring.patch
 
 # Prefer the use of GCC constructors over DllMain
 # This prevents having to depend on DllMain in static libraries
@@ -100,7 +97,6 @@ Static version of the MinGW Windows GLib2 library.
 %setup -q -n glib-%{version}
 %patch1 -p1
 %patch3 -p0
-%patch4 -p0
 %patch5 -p1
 
 
@@ -282,6 +278,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Wed Sep  4 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.37.7-1
+- Update to 2.37.7
+
 * Thu Aug  1 2013 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.37.5-1
 - Update to 2.37.5
 
