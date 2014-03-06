@@ -53,9 +53,6 @@ Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
-# Fix build on Windows
-Patch6:         glib-commit-9cb5385.patch
-
 
 %description
 MinGW Windows Glib2 library.
@@ -101,7 +98,6 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch3 -p0
 %patch5 -p1
-%patch6 -p1
 
 
 %build
