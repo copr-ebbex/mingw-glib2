@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.39.91
+Version:        2.40.0
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -278,6 +278,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sat Mar 29 2014 Kalev Lember <kalevlember@gmail.com> - 2.40.0-1
+- Update to 2.40.0
+
 * Thu Mar  6 2014 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.39.91-1
 - Update to 2.39.91
 
