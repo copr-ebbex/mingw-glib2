@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.40.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -58,6 +58,7 @@ Patch5:         glib-prefer-constructors-over-DllMain.patch
 # http://bugzilla.gnome.org/show_bug.cgi?id=730198
 # We can drop this at next glib release.
 Patch6:         glib-update-valgrind-h.patch
+Patch7:         glib-update-valgrind-h-stdint.patch
 
 
 %description
@@ -105,6 +106,7 @@ Static version of the MinGW Windows GLib2 library.
 %patch3 -p0
 %patch5 -p1
 %patch6 -p1
+%patch7 -p2
 
 
 %build
@@ -285,8 +287,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
-* Thu May 15 2014 Richard W.M. Jones <rjones@redhat.com> - 2.40.0-2
+* Thu May 15 2014 Richard W.M. Jones <rjones@redhat.com> - 2.40.0-3
 - Fix valgrind support (RHBZ#1095664, GNOME bug 730198).
+- Include <stdint.h>, required by valgrind.h only on Rawhide.
 
 * Sat Mar 29 2014 Kalev Lember <kalevlember@gmail.com> - 2.40.0-1
 - Update to 2.40.0
