@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.40.0
-Release:        3%{?dist}
+Version:        2.41.0
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -287,6 +287,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sun Jun  1 2014 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.41.0-1
+- update to 2.41.0
+
 * Thu May 15 2014 Richard W.M. Jones <rjones@redhat.com> - 2.40.0-3
 - Fix valgrind support (RHBZ#1095664, GNOME bug 730198).
 - Include <stdint.h>, required by valgrind.h only on Rawhide.
