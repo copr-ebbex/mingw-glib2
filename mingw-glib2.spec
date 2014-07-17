@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.44.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -53,6 +53,10 @@ Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
+# Don't segfault when IPv6 support is unavailable
+# https://bugzilla.gnome.org/show_bug.cgi?id=733338
+Patch7:         0001-Guard-g_inet_address_mask_equal-against-invalid-inpu.patch
+Patch8:         0002-GNetworkMonitorBase-don-t-fail-when-IPv6-support-is-.patch
 
 %description
 MinGW Windows Glib2 library.
@@ -98,6 +102,8 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch3 -p0
 %patch5 -p1
+%patch7 -p1
+%patch8 -p1
 
 
 %build
@@ -278,6 +284,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Apr 20 2015 Kalev Lember <kalevlember@gmail.com> - 2.44.0-2
+- Add back two accidentally dropped GNetworkMonitor crasher fixes
+  (GNOME BZ #733338)
+
 * Tue Mar 24 2015 Kalev Lember <kalevlember@gmail.com> - 2.44.0-1
 - Update to 2.44.0
 - Use license macro for the COPYING file
