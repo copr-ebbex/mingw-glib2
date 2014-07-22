@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.41.0
-Release:        3%{?dist}
+Version:        2.41.2
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -57,12 +57,7 @@ Patch5:         glib-prefer-constructors-over-DllMain.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1095664
 # http://bugzilla.gnome.org/show_bug.cgi?id=730198
 # We can drop this at next glib release.
-Patch6:         glib-update-valgrind-h.patch
 Patch7:         glib-update-valgrind-h-stdint.patch
-
-# Prevent an invalid @CARBON_LIBS@ from appearing in the .pc files
-# https://bugzilla.gnome.org/show_bug.cgi?id=731657
-Patch8:         glib-add-carbon_libs-ac_subst.patch
 
 
 %description
@@ -109,9 +104,7 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch3 -p0
 %patch5 -p1
-%patch6 -p1
 %patch7 -p2
-%patch8 -p1
 
 
 %build
@@ -292,6 +285,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Jul 22 2014 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.41.2-1
+- Update to 2.41.2
+
 * Sat Jun 14 2014 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.41.0-3
 - Prevent an invalid @CARBON_LIBS@ from appearing in the .pc files (GNOME BZ #731657)
 
