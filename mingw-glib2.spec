@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.42.0
+Version:        2.42.1
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -53,13 +53,6 @@ Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
-# Update valgrind.h to latest from valgrind.
-# https://bugzilla.redhat.com/show_bug.cgi?id=1095664
-# http://bugzilla.gnome.org/show_bug.cgi?id=730198
-# We can drop this at next glib release.
-Patch7:         glib-update-valgrind-h-stdint.patch
-
-
 %description
 MinGW Windows Glib2 library.
 
@@ -104,7 +97,6 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch3 -p0
 %patch5 -p1
-%patch7 -p2
 
 
 %build
@@ -285,6 +277,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sat Nov 15 2014 Kalev Lember <kalevlember@gmail.com> - 2.42.1-1
+- Update to 2.42.1
+
 * Tue Sep 23 2014 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.42.0-1
 - Update to 2.42.0
 
