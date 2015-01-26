@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.42.1
+Version:        2.43.3
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -53,6 +53,7 @@ Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
+
 %description
 MinGW Windows Glib2 library.
 
@@ -101,16 +102,16 @@ Static version of the MinGW Windows GLib2 library.
 
 %build
 #GLib can't build static and shared libraries in one go, so we build GLib twice
-MINGW_BUILDDIR_SUFFIX=static %mingw_configure --disable-shared --enable-static
-MINGW_BUILDDIR_SUFFIX=shared %mingw_configure --disable-static
+MINGW_BUILDDIR_SUFFIX=_static %mingw_configure --disable-shared --enable-static
+MINGW_BUILDDIR_SUFFIX=_shared %mingw_configure --disable-static
 
-MINGW_BUILDDIR_SUFFIX=static %mingw_make %{?_smp_mflags} V=1
-MINGW_BUILDDIR_SUFFIX=shared %mingw_make %{?_smp_mflags} V=1
+MINGW_BUILDDIR_SUFFIX=_static %mingw_make %{?_smp_mflags} V=1
+MINGW_BUILDDIR_SUFFIX=_shared %mingw_make %{?_smp_mflags} V=1
 
 
 %install
-MINGW_BUILDDIR_SUFFIX=static %mingw_make install DESTDIR=$RPM_BUILD_ROOT/build_static
-MINGW_BUILDDIR_SUFFIX=shared %mingw_make install DESTDIR=$RPM_BUILD_ROOT
+MINGW_BUILDDIR_SUFFIX=_static %mingw_make install DESTDIR=$RPM_BUILD_ROOT/build_static
+MINGW_BUILDDIR_SUFFIX=_shared %mingw_make install DESTDIR=$RPM_BUILD_ROOT
 
 # Move the static libraries to the right location
 mv $RPM_BUILD_ROOT/build_static%{mingw32_libdir}/*.a $RPM_BUILD_ROOT%{mingw32_libdir}
@@ -277,6 +278,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Jan 26 2015 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.43.3-1
+- Update to 2.43.3
+
 * Sat Nov 15 2014 Kalev Lember <kalevlember@gmail.com> - 2.42.1-1
 - Update to 2.42.1
 
