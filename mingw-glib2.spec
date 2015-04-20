@@ -55,7 +55,6 @@ Patch5:         glib-prefer-constructors-over-DllMain.patch
 
 # Don't segfault when IPv6 support is unavailable
 # https://bugzilla.gnome.org/show_bug.cgi?id=733338
-Patch7:         0001-Guard-g_inet_address_mask_equal-against-invalid-inpu.patch
 Patch8:         0002-GNetworkMonitorBase-don-t-fail-when-IPv6-support-is-.patch
 
 %description
@@ -102,7 +101,6 @@ Static version of the MinGW Windows GLib2 library.
 %patch1 -p1
 %patch3 -p0
 %patch5 -p1
-%patch7 -p1
 %patch8 -p1
 
 
