@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.44.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -282,6 +282,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.44.0-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
+
 * Mon Apr 20 2015 Kalev Lember <kalevlember@gmail.com> - 2.44.0-2
 - Add back two accidentally dropped GNetworkMonitor crasher fixes
   (GNOME BZ #733338)
