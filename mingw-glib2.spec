@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.44.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -57,6 +57,9 @@ Patch5:         glib-prefer-constructors-over-DllMain.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=733338
 Patch8:         0002-GNetworkMonitorBase-don-t-fail-when-IPv6-support-is-.patch
 
+# https://bugzilla.gnome.org/show_bug.cgi?id=730352#c27
+Patch9:         gio-ginetaddress.c-Fix-Windows-XP-inet_pton-Emulatio.patch
+
 %description
 MinGW Windows Glib2 library.
 
@@ -102,6 +105,7 @@ Static version of the MinGW Windows GLib2 library.
 %patch3 -p0
 %patch5 -p1
 %patch8 -p1
+%patch9 -p1
 
 
 %build
@@ -282,6 +286,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Jun 23 2015 Fabiano Fidêncio <fidencio@redhat.com> - 2.44.0-4
+- gio/ginetaddress.c: Fix Windows XP inet_pton() Emulation
+  (https://bugzilla.gnome.org/show_bug.cgi?id=730352#c24)
+
 * Wed Jun 17 2015 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.44.0-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_23_Mass_Rebuild
 
