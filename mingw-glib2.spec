@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.44.0
-Release:        4%{?dist}
+Version:        2.45.3
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -33,7 +33,10 @@ BuildRequires:  mingw64-zlib
 # Native version required for msgfmt use in build
 BuildRequires:  gettext
 # Native version required for glib-genmarshal
-BuildRequires:  glib2-devel >= 2.31.20
+BuildRequires:  glib2-devel >= 2.45.3
+
+# Patch from native package
+Patch0:         0001-gapplication-Initialize-backend-before-withdrawing-n.patch
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
@@ -57,8 +60,7 @@ Patch5:         glib-prefer-constructors-over-DllMain.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=733338
 Patch8:         0002-GNetworkMonitorBase-don-t-fail-when-IPv6-support-is-.patch
 
-# https://bugzilla.gnome.org/show_bug.cgi?id=730352#c27
-Patch9:         gio-ginetaddress.c-Fix-Windows-XP-inet_pton-Emulatio.patch
+Patch9:         glib-win64-compile.patch
 
 %description
 MinGW Windows Glib2 library.
@@ -101,12 +103,12 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p1
 %patch1 -p1
 %patch3 -p0
 %patch5 -p1
 %patch8 -p1
-%patch9 -p1
-
+%patch9 -p0
 
 %build
 #GLib can't build static and shared libraries in one go, so we build GLib twice
@@ -286,6 +288,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Thu Jul  2 2015 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.45.3-1
+- Update to 2.45.3
+
 * Tue Jun 23 2015 Fabiano Fidêncio <fidencio@redhat.com> - 2.44.0-4
 - gio/ginetaddress.c: Fix Windows XP inet_pton() Emulation
   (https://bugzilla.gnome.org/show_bug.cgi?id=730352#c24)
