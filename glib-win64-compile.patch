@@ -1,20 +1,11 @@
 --- gio/gwin32appinfo.c.orig	2015-07-02 15:24:05.477775270 +0200
 +++ gio/gwin32appinfo.c	2015-07-02 15:41:07.799486302 +0200
-@@ -2935,7 +2935,7 @@
-   GWin32AppInfoURLSchema *schema;
-   gchar *ext_folded;
-   GWin32AppInfoFileExtension *ext;
--  gsize unhandled_exts;
-+  gulong unhandled_exts;
- 
-   g_hash_table_iter_init (&sup_iter, urls);
-   while (g_hash_table_iter_next (&sup_iter,
 @@ -3095,7 +3095,7 @@
          }
      }
  
 -  g_debug ("%u undefhandled extensions\n", unhandled_exts);
-+  g_debug ("%lu undefhandled extensions\n", unhandled_exts);
++  g_debug ("%" G_GSIZE_FORMAT "u undefhandled extensions\n", unhandled_exts);
    unhandled_exts= 0;
    g_hash_table_iter_init (&sup_iter, extensions);
    while (g_hash_table_iter_next (&sup_iter,
@@ -23,7 +14,7 @@
          }
      }
 -  g_debug ("%u undefhandled extensions\n", unhandled_exts);
-+  g_debug ("%lu undefhandled extensions\n", unhandled_exts);
++  g_debug ("%" G_GSIZE_FORMAT "u undefhandled extensions\n", unhandled_exts);
  }
  
  static void
