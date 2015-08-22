@@ -1,7 +1,7 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.45.3
+Version:        2.45.6
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -35,8 +35,8 @@ BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.45.3
 
-# Patch from native package
-Patch0:         0001-gapplication-Initialize-backend-before-withdrawing-n.patch
+# Backported from upstream
+Patch0:         0001-gdbus-Add-a-missing-include.patch
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
@@ -289,6 +289,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sat Aug 22 2015 Kalev Lember <klember@redhat.com> - 2.45.6-1
+- Update to 2.45.6
+
 * Thu Jul  2 2015 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.45.3-1
 - Update to 2.45.3
 
