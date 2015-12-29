@@ -38,14 +38,6 @@ BuildRequires:  glib2-devel >= 2.45.3
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 
-# By default g_log_default_handler always assumes that stdout and stderr
-# are file descriptors 1 and 2. On Win32 this isn't always the case as the
-# win32 API function AttachConsole can be used to dynamically attach GUI
-# applications to a console and the file descriptors of stderr and stdout
-# will become different than 1 and 2
-# https://bugzilla.gnome.org/show_bug.cgi?id=692085
-Patch3:         glib-send-log-messages-to-correct-stdout-and-stderr.patch
-
 # Prefer the use of GCC constructors over DllMain
 # This prevents having to depend on DllMain in static libraries
 # http://lists.fedoraproject.org/pipermail/mingw/2013-March/006429.html
@@ -99,7 +91,6 @@ Static version of the MinGW Windows GLib2 library.
 %prep
 %setup -q -n glib-%{version}
 %patch1 -p1
-%patch3 -p0
 %patch5 -p1
 %patch8 -p1
 
