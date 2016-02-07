@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.47.4
-Release:        3%{?dist}
+Version:        2.47.5
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -211,6 +211,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %{mingw32_datadir}/aclocal/glib-2.0.m4
 %{mingw32_datadir}/aclocal/glib-gettext.m4
 %{mingw32_datadir}/aclocal/gsettings.m4
+%{mingw32_datadir}/gettext/its/
 %{mingw32_datadir}/glib-2.0/
 
 %files -n mingw32-glib2-static
@@ -261,6 +262,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %{mingw64_datadir}/aclocal/glib-2.0.m4
 %{mingw64_datadir}/aclocal/glib-gettext.m4
 %{mingw64_datadir}/aclocal/gsettings.m4
+%{mingw64_datadir}/gettext/its/
 %{mingw64_datadir}/glib-2.0/
 
 %files -n mingw64-glib2-static
@@ -272,6 +274,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Sun Feb  7 2016 Erik van Pienbroek <epienbro@fedoraproject.org> - 2.47.5-1
+- Update to 2.47.5
+
 * Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 2.47.4-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
 
