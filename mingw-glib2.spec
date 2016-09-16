@@ -55,7 +55,7 @@ MinGW Windows Glib2 library.
 
 # Win32
 %package -n mingw32-glib2
-Summary:         MinGW Windows Glib2 library for the win32 target
+Summary:        MinGW Windows Glib2 library for the win32 target
 # Needed for glib-mkenums that's written in perl
 Requires:       perl
 
@@ -72,7 +72,7 @@ Static version of the MinGW Windows GLib2 library.
 
 # Win64
 %package -n mingw64-glib2
-Summary:         MinGW Windows Glib2 library for the win64 target
+Summary:        MinGW Windows Glib2 library for the win64 target
 # Needed for glib-mkenums that's written in perl
 Requires:       perl
 
