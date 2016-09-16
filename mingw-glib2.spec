@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.48.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -57,6 +57,8 @@ MinGW Windows Glib2 library.
 # Win32
 %package -n mingw32-glib2
 Summary:         MinGW Windows Glib2 library for the win32 target
+# Needed for glib-mkenums that's written in perl
+Requires:       perl
 
 %description -n mingw32-glib2
 MinGW Windows Glib2 library.
@@ -73,6 +75,8 @@ Static version of the MinGW Windows GLib2 library.
 # Win64
 %package -n mingw64-glib2
 Summary:         MinGW Windows Glib2 library for the win64 target
+# Needed for glib-mkenums that's written in perl
+Requires:       perl
 
 %description -n mingw64-glib2
 MinGW Windows Glib2 library.
@@ -276,6 +280,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Fri Sep 16 2016 Kalev Lember <klember@redhat.com> - 2.48.2-2
+- Add missing perl dep for glib-mkenums
+
 * Thu Aug 18 2016 Kalev Lember <klember@redhat.com> - 2.48.2-1
 - Update to 2.48.2
 
