@@ -1,8 +1,8 @@
 %?mingw_package_header
 
 Name:           mingw-glib2
-Version:        2.48.2
-Release:        2%{?dist}
+Version:        2.50.0
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -177,6 +177,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %files -n mingw32-glib2 -f mingw32-glib20.lang
 %license COPYING
 %{mingw32_bindir}/gdbus.exe
+%{mingw32_bindir}/gio.exe
 %{mingw32_bindir}/gio-querymodules.exe
 %{mingw32_bindir}/glib-compile-resources.exe
 %{mingw32_bindir}/glib-compile-schemas.exe
@@ -228,6 +229,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %files -n mingw64-glib2 -f mingw64-glib20.lang
 %license COPYING
 %{mingw64_bindir}/gdbus.exe
+%{mingw64_bindir}/gio.exe
 %{mingw64_bindir}/gio-querymodules.exe
 %{mingw64_bindir}/glib-compile-resources.exe
 %{mingw64_bindir}/glib-compile-schemas.exe
@@ -277,6 +279,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Fri Sep 23 2016 Kalev Lember <klember@redhat.com> - 2.50.0-1
+- Update to 2.50.0
+
 * Fri Sep 16 2016 Kalev Lember <klember@redhat.com> - 2.48.2-2
 - Add missing perl dep for glib-mkenums
 - Don't set group tags
