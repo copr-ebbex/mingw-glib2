@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.52.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -57,7 +57,7 @@ MinGW Windows Glib2 library.
 %package -n mingw32-glib2
 Summary:        MinGW Windows Glib2 library for the win32 target
 # Needed for glib-mkenums that's written in perl
-Requires:       perl
+Requires:       perl-interpreter
 
 %description -n mingw32-glib2
 MinGW Windows Glib2 library.
@@ -74,7 +74,7 @@ Static version of the MinGW Windows GLib2 library.
 %package -n mingw64-glib2
 Summary:        MinGW Windows Glib2 library for the win64 target
 # Needed for glib-mkenums that's written in perl
-Requires:       perl
+Requires:       perl-interpreter
 
 %description -n mingw64-glib2
 MinGW Windows Glib2 library.
@@ -279,6 +279,10 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Thu Jul 13 2017 Petr Pisar <ppisar@redhat.com> - 2.52.2-2
+- perl dependency renamed to perl-interpreter
+  <https://fedoraproject.org/wiki/Changes/perl_Package_to_Install_Core_Modules>
+
 * Mon Jun 19 2017 Kalev Lember <klember@redhat.com> - 2.52.2-1
 - Update to 2.52.2
 
