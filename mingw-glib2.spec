@@ -4,8 +4,8 @@
 %global __python %{__python3}
 
 Name:           mingw-glib2
-Version:        2.54.1
-Release:        2%{?dist}
+Version:        2.56.1
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -40,6 +40,10 @@ BuildRequires:  gettext
 BuildRequires:  glib2-devel >= 2.45.3
 BuildRequires:  python3-devel
 
+# Include upstream patch to fix gdbus-codegen when used with meson 0.46
+# https://gitlab.gnome.org/GNOME/glib/commit/cd1f82d8fc741a2203582c12cc21b4dacf7e1872
+Patch0:         00-fix-gdbus-codegen.patch
+
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 
@@ -49,10 +53,6 @@ Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 # http://lists.fedoraproject.org/pipermail/mingw/2013-March/006469.html
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
-
-# Don't segfault when IPv6 support is unavailable
-# https://bugzilla.gnome.org/show_bug.cgi?id=733338
-Patch8:         0002-GNetworkMonitorBase-don-t-fail-when-IPv6-support-is-.patch
 
 %description
 MinGW Windows Glib2 library.
@@ -97,9 +97,9 @@ Static version of the MinGW Windows GLib2 library.
 
 %prep
 %setup -q -n glib-%{version}
+%patch0 -p1
 %patch1 -p1
 %patch5 -p1
-%patch8 -p1
 
 %build
 #GLib can't build static and shared libraries in one go, so we build GLib twice
@@ -283,6 +283,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon May 28 2018 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.56.1-1
+- Update to 2.56.1
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.54.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
