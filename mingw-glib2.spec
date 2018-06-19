@@ -5,7 +5,7 @@
 
 Name:           mingw-glib2
 Version:        2.56.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -283,6 +283,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Jun 19 2018 Miro Hrončok <mhroncok@redhat.com> - 2.56.1-2
+- Rebuilt for Python 3.7
+
 * Mon May 28 2018 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.56.1-1
 - Update to 2.56.1
 
