@@ -1,0 +1,11 @@
+--- glib-2.57.1/configure.orig	2018-08-02 16:09:46.329046276 +0200
++++ glib-2.57.1/configure	2018-08-02 16:13:29.928093284 +0200
+@@ -24131,7 +24131,7 @@
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+-        #include <netinet/in.h>
++        #include <ws2tcpip.h>
+ 
+ int
+ main ()
