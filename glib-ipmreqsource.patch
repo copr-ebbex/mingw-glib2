@@ -1,11 +1,11 @@
---- glib-2.57.1/configure.orig	2018-08-02 16:09:46.329046276 +0200
-+++ glib-2.57.1/configure	2018-08-02 16:13:29.928093284 +0200
-@@ -24131,7 +24131,7 @@
- cat confdefs.h - <<_ACEOF >conftest.$ac_ext
- /* end confdefs.h.  */
- 
+--- glib-2.57.2/configure.ac	2018-07-31 20:31:07.000000000 +0200
++++ glib-2.57.2/configure.ac	2018-08-02 19:09:02.569368144 +0200
+@@ -925,7 +925,7 @@
+ AC_MSG_CHECKING([if ip_mreq_source.imr_interface has s_addr member])
+ AC_COMPILE_IFELSE([AC_LANG_PROGRAM(
+     [[
 -        #include <netinet/in.h>
 +        #include <ws2tcpip.h>
- 
- int
- main ()
+     ]],
+     [[
+         struct ip_mreq_source mc_req_src;

@@ -4,7 +4,7 @@
 %global __python %{__python3}
 
 Name:           mingw-glib2
-Version:        2.57.1
+Version:        2.57.2
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -39,6 +39,10 @@ BuildRequires:  gettext
 # Native version required for glib-genmarshal
 BuildRequires:  glib2-devel >= 2.45.3
 BuildRequires:  python3-devel
+# glib starting from 2.57.2 does not ship autoconf scripts anymore
+BuildRequires:  autoconf
+BuildRequires:  automake
+BuildRequires:  libtool
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=674214
 Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
@@ -55,9 +59,6 @@ Patch6:         glib-formaterror.patch
 
 # https://gitlab.gnome.org/GNOME/glib/issues/1472
 Patch7:         glib-ipmreqsource.patch
-
-# https://gitlab.gnome.org/GNOME/glib/issues/1473
-Patch8:         glib-valgrind.patch
 
 %description
 MinGW Windows Glib2 library.
@@ -106,9 +107,9 @@ Static version of the MinGW Windows GLib2 library.
 %patch5 -p1
 %patch6 -p1
 %patch7 -p1
-%patch8 -p1
 
 %build
+NOCONFIGURE=1 ./autogen.sh
 #GLib can't build static and shared libraries in one go, so we build GLib twice
 MINGW_BUILDDIR_SUFFIX=_static %mingw_configure --with-python=%{__python3} --disable-shared --enable-static
 MINGW_BUILDDIR_SUFFIX=_shared %mingw_configure --with-python=%{__python3} --disable-static
@@ -190,6 +191,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %{mingw32_bindir}/gdbus.exe
 %{mingw32_bindir}/gio.exe
 %{mingw32_bindir}/gio-querymodules.exe
+%{mingw32_bindir}/gio-launch-desktop.exe
 %{mingw32_bindir}/glib-compile-resources.exe
 %{mingw32_bindir}/glib-compile-schemas.exe
 %{mingw32_bindir}/glib-genmarshal
@@ -242,6 +244,7 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 %{mingw64_bindir}/gdbus.exe
 %{mingw64_bindir}/gio.exe
 %{mingw64_bindir}/gio-querymodules.exe
+%{mingw64_bindir}/gio-launch-desktop.exe
 %{mingw64_bindir}/glib-compile-resources.exe
 %{mingw64_bindir}/glib-compile-schemas.exe
 %{mingw64_bindir}/glib-genmarshal
@@ -290,6 +293,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Thu Aug 02 2018 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.57.2-1
+- Update to 2.57.2
+
 * Thu Aug 02 2018 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.57.1-1
 - Update to 2.57.1
 
