@@ -98,7 +98,7 @@ Static version of the MinGW Windows GLib2 library.
 %setup -q -n glib-%{version}
 %patch1 -p1
 %patch5 -p1
-%patch6 -p0
+%patch6 -p1
 
 %build
 #GLib can't build static and shared libraries in one go, so we build GLib twice
