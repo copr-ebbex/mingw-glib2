@@ -50,6 +50,9 @@ Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
+# Our GCC doesn't seem to properly understand %I64i format specifiers
+Patch6:         glib-formaterror.patch
+
 %description
 MinGW Windows Glib2 library.
 
@@ -95,6 +98,7 @@ Static version of the MinGW Windows GLib2 library.
 %setup -q -n glib-%{version}
 %patch1 -p1
 %patch5 -p1
+%patch6 -p0
 
 %build
 #GLib can't build static and shared libraries in one go, so we build GLib twice

@@ -1,0 +1,11 @@
+--- glib-2.57.1/configure.ac.orig	2018-08-02 05:42:37.295076670 +0200
++++ glib-2.57.1/configure.ac	2018-08-02 06:01:41.458209995 +0200
+@@ -3512,7 +3512,7 @@
+    -Werror=declaration-after-statement \
+    -Werror=missing-prototypes -Werror=implicit-function-declaration \
+    -Werror=pointer-arith -Werror=init-self -Werror=format-security \
+-   -Werror=format=2 -Werror=missing-include-dirs])
++   -Werror=missing-include-dirs])
+ ])
+ AC_SUBST(GLIB_WARN_CFLAGS)
+ 
