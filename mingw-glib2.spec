@@ -60,6 +60,9 @@ Patch6:         glib-formaterror.patch
 # https://gitlab.gnome.org/GNOME/glib/issues/1472
 Patch7:         glib-ipmreqsource.patch
 
+# meson cross build
+# https://gitlab.gnome.org/GNOME/glib/commit/3145d88f4b961df1e971e7068da0bacbbd60299a
+
 %description
 MinGW Windows Glib2 library.
 
