@@ -4,7 +4,7 @@
 %global __python %{__python3}
 
 Name:           mingw-glib2
-Version:        2.57.2
+Version:        2.58.1
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -54,15 +54,6 @@ Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
 Patch5:         glib-prefer-constructors-over-DllMain.patch
 
-# Our GCC doesn't seem to properly understand %I64i format specifiers
-Patch6:         glib-formaterror.patch
-
-# https://gitlab.gnome.org/GNOME/glib/issues/1472
-Patch7:         glib-ipmreqsource.patch
-
-# meson cross build
-# https://gitlab.gnome.org/GNOME/glib/commit/3145d88f4b961df1e971e7068da0bacbbd60299a
-
 %description
 MinGW Windows Glib2 library.
 
@@ -108,8 +99,6 @@ Static version of the MinGW Windows GLib2 library.
 %setup -q -n glib-%{version}
 %patch1 -p1
 %patch5 -p1
-%patch6 -p1
-%patch7 -p1
 
 %build
 NOCONFIGURE=1 ./autogen.sh
@@ -296,6 +285,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Fri Sep 21 2018 Kalev Lember <klember@redhat.com> - 2.58.1-1
+- Update to 2.58.1
+
 * Thu Aug 02 2018 Thomas Sailer <t.sailer@alumni.ethz.ch> - 2.57.2-1
 - Update to 2.57.2
 
