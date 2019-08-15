@@ -15,14 +15,14 @@ and _wfopen()
 
 Patch initially created by John Emmas
 ---
- glib/gstdio.c | 259 ++++++++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 233 insertions(+), 26 deletions(-)
+ glib/gstdio.c | 264 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 235 insertions(+), 29 deletions(-)
 
 diff --git a/glib/gstdio.c b/glib/gstdio.c
-index 6d763e1..c1d072f 100644
+index 653c8a3..26e8158 100644
 --- a/glib/gstdio.c
 +++ b/glib/gstdio.c
-@@ -758,6 +758,11 @@
+@@ -1035,6 +1035,11 @@ g_open (const gchar *filename,
  	int          mode)
  {
  #ifdef G_OS_WIN32
@@ -34,7 +34,7 @@ index 6d763e1..c1d072f 100644
    wchar_t *wfilename = g_utf8_to_utf16 (filename, -1, NULL, NULL, NULL);
    int retval;
    int save_errno;
-@@ -768,12 +773,114 @@
+@@ -1045,12 +1050,114 @@ g_open (const gchar *filename,
        return -1;
      }
  
@@ -55,8 +55,7 @@ index 6d763e1..c1d072f 100644
 +	  g_free (wfilename);
 +	  return -1;
 +	}
- 
--  g_free (wfilename);
++
 +	dwDesiredAccess |= GENERIC_READ;
 +	dwSharedAccess  |= FILE_SHARE_WRITE;
 +  }
@@ -107,7 +106,8 @@ index 6d763e1..c1d072f 100644
 +  {
 +    dwFlagsAndAttributes |= FILE_FLAG_RANDOM_ACCESS;
 +  }
-+
+ 
+-  g_free (wfilename);
 +  if (0 == dwFlagsAndAttributes)
 +    dwFlagsAndAttributes = FILE_ATTRIBUTE_NORMAL;
 +  hFile = CreateFileW(wfilename, dwDesiredAccess, dwSharedAccess, NULL, dwDisposition, dwFlagsAndAttributes, NULL);
@@ -152,7 +152,7 @@ index 6d763e1..c1d072f 100644
    return retval;
  #else
    int fd;
-@@ -821,6 +928,8 @@
+@@ -1098,6 +1205,8 @@ g_creat (const gchar *filename,
  	 int          mode)
  {
  #ifdef G_OS_WIN32
@@ -161,7 +161,7 @@ index 6d763e1..c1d072f 100644
    wchar_t *wfilename = g_utf8_to_utf16 (filename, -1, NULL, NULL, NULL);
    int retval;
    int save_errno;
-@@ -831,12 +940,41 @@
+@@ -1108,12 +1217,41 @@ g_creat (const gchar *filename,
        return -1;
      }
  
@@ -172,10 +172,11 @@ index 6d763e1..c1d072f 100644
 +    if (! (mode & _S_IWRITE))
 +      dwFlagsAndAttributes  = FILE_ATTRIBUTE_READONLY; /* Sets file to 'read only' after the file gets closed */
 +  }
-+
+ 
+-  g_free (wfilename);
 +  hFile = CreateFileW(wfilename, (GENERIC_READ | GENERIC_WRITE), (FILE_SHARE_READ | FILE_SHARE_DELETE),
 +                                  NULL, CREATE_ALWAYS, dwFlagsAndAttributes, NULL);
-+
+ 
 +  if (INVALID_HANDLE_VALUE == hFile)
 +  {
 +    retval = (-1);
@@ -197,46 +198,32 @@ index 6d763e1..c1d072f 100644
 +  }
 +  else
 +    retval = _open_osfhandle((long)hFile, _O_RDWR);
- 
++
 +  save_errno = errno;
-   g_free (wfilename);
--
++  g_free (wfilename);
    errno = save_errno;
 +
    return retval;
  #else
    return creat (filename, mode);
-@@ -1286,36 +1424,102 @@
+@@ -1550,34 +1688,102 @@ g_fopen (const gchar *filename,
  	 const gchar *mode)
  {
  #ifdef G_OS_WIN32
 -  wchar_t *wfilename = g_utf8_to_utf16 (filename, -1, NULL, NULL, NULL);
 -  wchar_t *wmode;
--  gchar   *mode2;
 -  FILE *retval;
 -  int save_errno;
--
++  int   hFile;
++  int   flags  = 0;
++  gchar priv_mode[4];
++  FILE *retval = NULL;
+ 
 -  if (wfilename == NULL)
 -    {
 -      errno = EINVAL;
 -      return NULL;
 -    }
--
--  mode2 = _g_win32_get_mode_alias (mode);
--  wmode = g_utf8_to_utf16 (mode2, -1, NULL, NULL, NULL);
--  g_free (mode2);
--
--  if (wmode == NULL)
--    {
--      g_free (wfilename);
--      errno = EINVAL;
--      return NULL;
--    }
-+  int   hFile;
-+  int   flags  = 0;
-+  gchar priv_mode[4];
-+  FILE *retval = NULL;
-+
 +  if ((NULL == filename) || (NULL == mode))
 +  {
 +    errno = EINVAL;
@@ -247,17 +234,22 @@ index 6d763e1..c1d072f 100644
 +    errno - EINVAL;
 +    goto out;
 +  }
-+
+ 
+-  wmode = g_utf8_to_utf16 (mode, -1, NULL, NULL, NULL);
 +  strncpy(priv_mode, mode, 3);
 +  priv_mode[3] = '\0';
-+
+ 
+-  if (wmode == NULL)
 +  /* Set up any flags to pass to 'g_open()' */
 +  if (3 == strlen(priv_mode))
 +  {
 +    if (('c' == priv_mode[2]) || ('n' == priv_mode[2]))
 +      priv_mode[2] = '\0';
 +    else
-+    {
+     {
+-      g_free (wfilename);
+-      errno = EINVAL;
+-      return NULL;
 +      if (0 == strcmp(priv_mode, "a+b"))
 +        flags = _O_RDWR | _O_CREAT | _O_APPEND | _O_BINARY;
 +      else if (0 == strcmp(priv_mode, "a+t"))
@@ -275,7 +267,16 @@ index 6d763e1..c1d072f 100644
 +	    errno = EINVAL;
 +        goto out;
 +	  }
-+    }
+     }
+-
+-  _g_win32_fix_mode (wmode);
+-  retval = _wfopen (wfilename, wmode);
+-  save_errno = errno;
+-
+-  g_free (wfilename);
+-  g_free (wmode);
+-
+-  errno = save_errno;
 +  }
 +  if (2 == strlen(priv_mode))
 +  {
@@ -318,20 +319,15 @@ index 6d763e1..c1d072f 100644
 +      goto out;
 +	}
 +  }
- 
--  retval = _wfopen (wfilename, wmode);
--  save_errno = errno;
++ 
 +  hFile = g_open (filename, flags, (_S_IREAD | _S_IWRITE));
- 
--  g_free (wfilename);
--  g_free (wmode);
++ 
 +  if (INVALID_HANDLE_VALUE == (HANDLE)hFile)
 +    /* 'errno' will have already been set by 'g_open()' */
 +    retval = NULL;
 +  else
 +    retval = _fdopen(hFile, mode);
- 
--  errno = save_errno;
++ 
 +out:
    return retval;
  #else

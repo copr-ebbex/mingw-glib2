@@ -9,13 +9,14 @@ Constructors are available in both the GCC build (GCC 2.7 and later)
 and the MSVC build (MSVC 2008 and later using _Pragma, earlier
 versions using #pragma)
 ---
- glib/glib-init.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ glib/glib-init.c | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
 diff --git a/glib/glib-init.c b/glib/glib-init.c
---- a/glib/glib-init.c 2018-08-02 16:09:46.277047195 +0200
-+++ b/glib/glib-init.c 2018-08-02 16:10:23.617387056 +0200
-@@ -272,12 +272,14 @@
+index ed800dc..f760bf1 100644
+--- a/glib/glib-init.c
++++ b/glib/glib-init.c
+@@ -271,12 +271,14 @@ glib_init (void)
  
  #if defined (G_OS_WIN32)
  
@@ -32,10 +33,11 @@ diff --git a/glib/glib-init.c b/glib/glib-init.c
  BOOL WINAPI
  DllMain (HINSTANCE hinstDLL,
           DWORD     fdwReason,
-@@ -287,13 +289,6 @@
+@@ -286,14 +288,6 @@ DllMain (HINSTANCE hinstDLL,
      {
      case DLL_PROCESS_ATTACH:
        glib_dll = hinstDLL;
+-      g_crash_handler_win32_init ();
 -      g_clock_win32_init ();
 -#ifdef THREADS_WIN32
 -      g_thread_win32_init ();
@@ -46,7 +48,7 @@ diff --git a/glib/glib-init.c b/glib/glib-init.c
        break;
  
      case DLL_THREAD_DETACH:
-@@ -317,7 +312,10 @@
+@@ -318,7 +312,10 @@ DllMain (HINSTANCE hinstDLL,
    return TRUE;
  }
  
@@ -58,7 +60,7 @@ diff --git a/glib/glib-init.c b/glib/glib-init.c
  
  #ifdef G_DEFINE_CONSTRUCTOR_NEEDS_PRAGMA
  #pragma G_DEFINE_CONSTRUCTOR_PRAGMA_ARGS(glib_init_ctor)
-@@ -327,7 +325,15 @@
+@@ -328,7 +325,15 @@ G_DEFINE_CONSTRUCTOR(glib_init_ctor)
  static void
  glib_init_ctor (void)
  {
