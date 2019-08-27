@@ -106,6 +106,7 @@ Static version of the MinGW Windows GLib2 library.
 
 %build
 %mingw_meson --default-library=both
+%mingw_ninja
 
 %install
 %mingw_ninja_install
