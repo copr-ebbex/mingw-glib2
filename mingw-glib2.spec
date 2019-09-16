@@ -8,7 +8,7 @@
 %global __python %{__python3}
 
 Name:           mingw-glib2
-Version:        2.61.3
+Version:        2.62.0
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -272,6 +272,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Mon Sep 16 2019 Sandro Mani <manisandro@gmail.com> - 2.62.0-1
+- Update to 2.62.0
+
 * Wed Sep 04 2019 Sandro Mani <manisandro@gmail.com> - 2.61.3-1
 - Update to 2.61.3
 
