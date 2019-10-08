@@ -9,7 +9,7 @@
 
 Name:           mingw-glib2
 Version:        2.63.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -272,6 +272,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Oct 08 2019 Sandro Mani <manisandro@gmail.com> - 2.63.0-2
+- Rebuild (Changes/Mingw32GccDwarf2)
+
 * Fri Oct 04 2019 Sandro Mani <manisandro@gmail.com> - 2.63.0-1
 - Update to 2.63.0
 
