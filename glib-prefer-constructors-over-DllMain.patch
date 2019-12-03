@@ -1,6 +1,6 @@
-diff -rupN --no-dereference glib-2.63.0/glib/glib-init.c glib-2.63.0-new/glib/glib-init.c
---- glib-2.63.0/glib/glib-init.c	2019-10-04 15:59:03.000000000 +0200
-+++ glib-2.63.0-new/glib/glib-init.c	2019-10-04 22:26:20.000972220 +0200
+diff -rupN --no-dereference glib-2.63.2/glib/glib-init.c glib-2.63.2-new/glib/glib-init.c
+--- glib-2.63.2/glib/glib-init.c	2019-11-25 13:08:42.000000000 +0100
++++ glib-2.63.2-new/glib/glib-init.c	2019-12-03 09:54:43.224578927 +0100
 @@ -271,12 +271,14 @@ glib_init (void)
  
  #if defined (G_OS_WIN32)
