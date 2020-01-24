@@ -1,12 +1,12 @@
-diff -rupN --no-dereference glib-2.63.2/gio/tests/org.gtk.test.gschema.override.orig glib-2.63.2-new/gio/tests/org.gtk.test.gschema.override.orig
---- glib-2.63.2/gio/tests/org.gtk.test.gschema.override.orig	2019-11-25 13:08:42.000000000 +0100
-+++ glib-2.63.2-new/gio/tests/org.gtk.test.gschema.override.orig	1970-01-01 01:00:00.000000000 +0100
+diff -rupN --no-dereference glib-2.63.4/gio/tests/org.gtk.test.gschema.override.orig glib-2.63.4-new/gio/tests/org.gtk.test.gschema.override.orig
+--- glib-2.63.4/gio/tests/org.gtk.test.gschema.override.orig	2020-01-21 13:44:35.000000000 +0100
++++ glib-2.63.4-new/gio/tests/org.gtk.test.gschema.override.orig	1970-01-01 01:00:00.000000000 +0100
 @@ -1,2 +0,0 @@
 -[org.gtk.test.per-desktop:GNOME-Classic]
 -desktop = "GNOME Classic"
-diff -rupN --no-dereference glib-2.63.2/gio/tests/org.gtk.test.gschema.xml.orig glib-2.63.2-new/gio/tests/org.gtk.test.gschema.xml.orig
---- glib-2.63.2/gio/tests/org.gtk.test.gschema.xml.orig	2019-11-25 13:08:42.000000000 +0100
-+++ glib-2.63.2-new/gio/tests/org.gtk.test.gschema.xml.orig	1970-01-01 01:00:00.000000000 +0100
+diff -rupN --no-dereference glib-2.63.4/gio/tests/org.gtk.test.gschema.xml.orig glib-2.63.4-new/gio/tests/org.gtk.test.gschema.xml.orig
+--- glib-2.63.4/gio/tests/org.gtk.test.gschema.xml.orig	2020-01-21 13:44:35.000000000 +0100
++++ glib-2.63.4-new/gio/tests/org.gtk.test.gschema.xml.orig	1970-01-01 01:00:00.000000000 +0100
 @@ -1,222 +0,0 @@
 -<schemalist>
 -
@@ -230,10 +230,10 @@ diff -rupN --no-dereference glib-2.63.2/gio/tests/org.gtk.test.gschema.xml.orig 
 -  </schema>
 -
 -</schemalist>
-diff -rupN --no-dereference glib-2.63.2/glib/gstdio.c glib-2.63.2-new/glib/gstdio.c
---- glib-2.63.2/glib/gstdio.c	2019-11-25 13:08:42.000000000 +0100
-+++ glib-2.63.2-new/glib/gstdio.c	2019-12-03 09:54:43.124578854 +0100
-@@ -1035,6 +1035,11 @@ g_open (const gchar *filename,
+diff -rupN --no-dereference glib-2.63.4/glib/gstdio.c glib-2.63.4-new/glib/gstdio.c
+--- glib-2.63.4/glib/gstdio.c	2020-01-21 13:44:35.000000000 +0100
++++ glib-2.63.4-new/glib/gstdio.c	2020-01-24 21:37:45.185865227 +0100
+@@ -1036,6 +1036,11 @@ g_open (const gchar *filename,
  	int          mode)
  {
  #ifdef G_OS_WIN32
@@ -245,7 +245,7 @@ diff -rupN --no-dereference glib-2.63.2/glib/gstdio.c glib-2.63.2-new/glib/gstdi
    wchar_t *wfilename = g_utf8_to_utf16 (filename, -1, NULL, NULL, NULL);
    int retval;
    int save_errno;
-@@ -1045,12 +1050,114 @@ g_open (const gchar *filename,
+@@ -1046,12 +1051,114 @@ g_open (const gchar *filename,
        return -1;
      }
  
@@ -363,7 +363,7 @@ diff -rupN --no-dereference glib-2.63.2/glib/gstdio.c glib-2.63.2-new/glib/gstdi
    return retval;
  #else
    int fd;
-@@ -1098,6 +1205,8 @@ g_creat (const gchar *filename,
+@@ -1099,6 +1206,8 @@ g_creat (const gchar *filename,
  	 int          mode)
  {
  #ifdef G_OS_WIN32
@@ -372,7 +372,7 @@ diff -rupN --no-dereference glib-2.63.2/glib/gstdio.c glib-2.63.2-new/glib/gstdi
    wchar_t *wfilename = g_utf8_to_utf16 (filename, -1, NULL, NULL, NULL);
    int retval;
    int save_errno;
-@@ -1108,12 +1217,41 @@ g_creat (const gchar *filename,
+@@ -1109,12 +1218,41 @@ g_creat (const gchar *filename,
        return -1;
      }
  
@@ -417,7 +417,7 @@ diff -rupN --no-dereference glib-2.63.2/glib/gstdio.c glib-2.63.2-new/glib/gstdi
    return retval;
  #else
    return creat (filename, mode);
-@@ -1550,34 +1688,102 @@ g_fopen (const gchar *filename,
+@@ -1556,34 +1694,102 @@ g_fopen (const gchar *filename,
  	 const gchar *mode)
  {
  #ifdef G_OS_WIN32
