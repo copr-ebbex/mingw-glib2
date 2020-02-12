@@ -232,7 +232,7 @@ diff -rupN --no-dereference glib-2.63.5/gio/tests/org.gtk.test.gschema.xml.orig 
 -</schemalist>
 diff -rupN --no-dereference glib-2.63.5/glib/gstdio.c glib-2.63.5-new/glib/gstdio.c
 --- glib-2.63.5/glib/gstdio.c	2020-02-03 15:28:28.000000000 +0100
-+++ glib-2.63.5-new/glib/gstdio.c	2020-02-03 21:15:09.226589764 +0100
++++ glib-2.63.5-new/glib/gstdio.c	2020-02-12 21:04:03.941690345 +0100
 @@ -1036,6 +1036,11 @@ g_open (const gchar *filename,
  	int          mode)
  {

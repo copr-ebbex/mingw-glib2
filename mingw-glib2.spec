@@ -9,7 +9,7 @@
 
 Name:           mingw-glib2
 Version:        2.63.5
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -56,7 +56,11 @@ Patch1:         0001-Use-CreateFile-on-Win32-to-make-sure-g_unlink-always.patch
 # http://lists.fedoraproject.org/pipermail/mingw/2013-March/006429.html
 # http://lists.fedoraproject.org/pipermail/mingw/2013-March/006469.html
 # https://bugzilla.gnome.org/show_bug.cgi?id=698118
-Patch5:         glib-prefer-constructors-over-DllMain.patch
+#Patch5:         glib-prefer-constructors-over-DllMain.patch
+
+# Backport proposed fix for CVE-2020-6750
+# https://gitlab.gnome.org/GNOME/glib/merge_requests/1339
+Patch6:         CVE-2020-6750.patch
 
 %description
 MinGW Windows Glib2 library.
@@ -100,9 +104,7 @@ Static version of the MinGW Windows GLib2 library.
 
 
 %prep
-%setup -q -n glib-%{version}
-%patch1 -p1
-#%patch5 -p1
+%autosetup -p1 -n glib-%{version}
 
 %build
 %mingw_meson --default-library=both
@@ -272,6 +274,9 @@ find $RPM_BUILD_ROOT -name "*.la" -delete
 
 
 %changelog
+* Tue Feb 11 2020 Sandro Mani <manisandro@gmail.com> - 2.63.5-2
+- Backport proposed patch for CVE-2020-6750
+
 * Mon Feb 03 2020 Sandro Mani <manisandro@gmail.com> - 2.63.5-1
 - Update to 2.63.5
 
