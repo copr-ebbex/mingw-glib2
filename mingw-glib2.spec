@@ -2,13 +2,13 @@
 # https://fedoraproject.org/wiki/Changes/No_more_automagic_Python_bytecompilation_phase_2
 %global _python_bytecompile_extra 1
 
-%?mingw_package_header
+%{?mingw_package_header}
 
 # See https://fedoraproject.org/wiki/Packaging:Python_Appendix#Manual_byte_compilation
 %global __python %{__python3}
 
 Name:           mingw-glib2
-Version:        2.64.0
+Version:        2.64.1
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -96,7 +96,7 @@ Requires:       mingw64-gettext-static
 Static version of the MinGW Windows GLib2 library.
 
 
-%?mingw_debug_package
+%{?mingw_debug_package}
 
 
 %prep
@@ -270,6 +270,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Thu Mar 12 2020 Sandro Mani <manisandro@gmail.com> - 2.64.1-1
+- Update to 2.64.1
+
 * Fri Mar 06 2020 Sandro Mani <manisandro@gmail.com> - 2.64.0-1
 - Update to 2.64.0
 
