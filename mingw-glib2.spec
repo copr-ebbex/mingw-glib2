@@ -9,7 +9,7 @@
 
 Name:           mingw-glib2
 Version:        2.64.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -270,6 +270,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Mon Apr 20 2020 Sandro Mani <manisandro@gmail.com> - 2.64.2-2
+- Rebuild (gettext)
+
 * Sat Apr 11 2020 Sandro Mani <manisandro@gmail.com> - 2.64.2-1
 - Update to 2.64.2
 
