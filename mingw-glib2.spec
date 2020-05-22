@@ -8,8 +8,8 @@
 %global __python %{__python3}
 
 Name:           mingw-glib2
-Version:        2.64.2
-Release:        2%{?dist}
+Version:        2.64.3
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -270,6 +270,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Fri May 22 2020 Sandro Mani <manisandro@gmail.com> - 2.64.3-1
+- Update to 2.64.3
+
 * Mon Apr 20 2020 Sandro Mani <manisandro@gmail.com> - 2.64.2-2
 - Rebuild (gettext)
 
