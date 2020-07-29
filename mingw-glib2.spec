@@ -1,11 +1,4 @@
-# This package depends on automagic byte compilation
-# https://fedoraproject.org/wiki/Changes/No_more_automagic_Python_bytecompilation_phase_2
-%global _python_bytecompile_extra 1
-
 %{?mingw_package_header}
-
-# See https://fedoraproject.org/wiki/Packaging:Python_Appendix#Manual_byte_compilation
-%global __python %{__python3}
 
 Name:           mingw-glib2
 Version:        2.64.3
@@ -164,6 +157,13 @@ rm -rf %{buildroot}%{mingw64_libdir}/gdbus-2.0
 find %{buildroot} -name "*.la" -delete
 
 %mingw_find_lang glib20
+
+# Manually invoke the python byte compile macro for each path that needs byte
+# compilation.
+%py_byte_compile %{__python3} %{buildroot}%{mingw32_datadir}/glib-2.0/gdb
+%py_byte_compile %{__python3} %{buildroot}%{mingw32_datadir}/glib-2.0/codegen
+%py_byte_compile %{__python3} %{buildroot}%{mingw64_datadir}/glib-2.0/gdb
+%py_byte_compile %{__python3} %{buildroot}%{mingw64_datadir}/glib-2.0/codegen
 
 
 # Win32
