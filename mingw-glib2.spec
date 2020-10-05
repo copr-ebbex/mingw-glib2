@@ -1,7 +1,7 @@
 %{?mingw_package_header}
 
 Name:           mingw-glib2
-Version:        2.66.0
+Version:        2.66.1
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -270,6 +270,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Mon Oct 05 2020 Sandro Mani <manisandro@gmail.com> - 2.66.1-1
+- Update to 2.66.1
+
 * Tue Sep 15 2020 Sandro Mani <manisandro@gmail.com> - 2.66.0-1
 - Update to 2.66.0
 
