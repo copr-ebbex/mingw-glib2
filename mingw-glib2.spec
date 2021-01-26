@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.66.2
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -270,6 +270,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Tue Jan 26 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.66.2-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
+
 * Mon Oct 19 2020 Sandro Mani <manisandro@gmail.com> - 2.66.2-1
 - Update to 2.66.2
 
