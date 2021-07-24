@@ -1,12 +1,12 @@
-diff -rupN --no-dereference glib-2.68.3/gio/tests/org.gtk.test.gschema.override.orig glib-2.68.3-new/gio/tests/org.gtk.test.gschema.override.orig
---- glib-2.68.3/gio/tests/org.gtk.test.gschema.override.orig	2021-06-10 20:57:57.193194000 +0200
-+++ glib-2.68.3-new/gio/tests/org.gtk.test.gschema.override.orig	1970-01-01 01:00:00.000000000 +0100
+diff -rupN --no-dereference glib-2.69.0/gio/tests/org.gtk.test.gschema.override.orig glib-2.69.0-new/gio/tests/org.gtk.test.gschema.override.orig
+--- glib-2.69.0/gio/tests/org.gtk.test.gschema.override.orig	2021-07-06 15:59:13.335303300 +0200
++++ glib-2.69.0-new/gio/tests/org.gtk.test.gschema.override.orig	1970-01-01 01:00:00.000000000 +0100
 @@ -1,2 +0,0 @@
 -[org.gtk.test.per-desktop:GNOME-Classic]
 -desktop = "GNOME Classic"
-diff -rupN --no-dereference glib-2.68.3/gio/tests/org.gtk.test.gschema.xml.orig glib-2.68.3-new/gio/tests/org.gtk.test.gschema.xml.orig
---- glib-2.68.3/gio/tests/org.gtk.test.gschema.xml.orig	2021-06-10 20:57:57.193194000 +0200
-+++ glib-2.68.3-new/gio/tests/org.gtk.test.gschema.xml.orig	1970-01-01 01:00:00.000000000 +0100
+diff -rupN --no-dereference glib-2.69.0/gio/tests/org.gtk.test.gschema.xml.orig glib-2.69.0-new/gio/tests/org.gtk.test.gschema.xml.orig
+--- glib-2.69.0/gio/tests/org.gtk.test.gschema.xml.orig	2021-07-06 15:59:13.335303300 +0200
++++ glib-2.69.0-new/gio/tests/org.gtk.test.gschema.xml.orig	1970-01-01 01:00:00.000000000 +0100
 @@ -1,222 +0,0 @@
 -<schemalist>
 -
@@ -230,9 +230,9 @@ diff -rupN --no-dereference glib-2.68.3/gio/tests/org.gtk.test.gschema.xml.orig 
 -  </schema>
 -
 -</schemalist>
-diff -rupN --no-dereference glib-2.68.3/glib/gstdio.c glib-2.68.3-new/glib/gstdio.c
---- glib-2.68.3/glib/gstdio.c	2021-06-10 20:57:57.229194200 +0200
-+++ glib-2.68.3-new/glib/gstdio.c	2021-06-22 09:12:21.827116201 +0200
+diff -rupN --no-dereference glib-2.69.0/glib/gstdio.c glib-2.69.0-new/glib/gstdio.c
+--- glib-2.69.0/glib/gstdio.c	2021-07-06 15:59:13.383303600 +0200
++++ glib-2.69.0-new/glib/gstdio.c	2021-07-24 15:35:47.684226674 +0200
 @@ -1045,6 +1045,11 @@ g_open (const gchar *filename,
  	int          mode)
  {
