@@ -1,8 +1,8 @@
 %{?mingw_package_header}
 
 Name:           mingw-glib2
-Version:        2.69.0
-Release:        2%{?dist}
+Version:        2.69.2
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -270,6 +270,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Sat Aug 28 2021 Sandro Mani <manisandro@gmail.com> - 2.69.2-1
+- Update to 2.69.2
+
 * Fri Jul 30 2021 Sandro Mani <manisandro@gmail.com> - 2.69.0-2
 - Rebuild (libffi)
 
