@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.71.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPLv2+
@@ -277,6 +277,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Fri Mar 25 2022 Sandro Mani <manisandro@gmail.com> - 2.71.3-2
+- Rebuild with mingw-gcc-12
+
 * Mon Mar 07 2022 Sandro Mani <manisandro@gmail.com> - 2.71.3-1
 - Update to 2.71.3
 
