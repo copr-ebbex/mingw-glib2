@@ -23,7 +23,7 @@ BuildRequires:  mingw32-binutils
 BuildRequires:  mingw32-win-iconv
 BuildRequires:  mingw32-gettext
 BuildRequires:  mingw32-libffi
-BuildRequires:  mingw32-pcre
+BuildRequires:  mingw32-pcre2
 BuildRequires:  mingw32-zlib
 
 BuildRequires:  mingw64-filesystem >= 107
@@ -32,7 +32,7 @@ BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-win-iconv
 BuildRequires:  mingw64-gettext
 BuildRequires:  mingw64-libffi
-BuildRequires:  mingw64-pcre
+BuildRequires:  mingw64-pcre2
 BuildRequires:  mingw64-zlib
 
 # Native version required for msgfmt use in build
