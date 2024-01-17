@@ -1,7 +1,7 @@
 %{?mingw_package_header}
 
 Name:           mingw-glib2
-Version:        2.78.3
+Version:        2.79.0
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -279,6 +279,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Wed Jan 17 2024 Sandro Mani <manisandro@gmail.com> - 2.79.0-1
+- Update to 2.79.0
+
 * Thu Dec 07 2023 Sandro Mani <manisandro@gmail.com> - 2.78.3-1
 - Update to 2.78.3
 
