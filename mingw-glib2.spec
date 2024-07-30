@@ -1,8 +1,8 @@
 %{?mingw_package_header}
 
 Name:           mingw-glib2
-Version:        2.80.3
-Release:        2%{?dist}
+Version:        2.81.0
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPL-2.0-or-later
@@ -293,6 +293,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Tue Jul 30 2024 Sandro Mani <manisandro@gmail.com> - 2.81.0-1
+- Update to 2.81.0
+
 * Thu Jul 18 2024 Fedora Release Engineering <releng@fedoraproject.org> - 2.80.3-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
 
