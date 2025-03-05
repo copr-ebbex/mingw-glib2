@@ -162,6 +162,10 @@ rm -f %{buildroot}%{mingw64_bindir}/gdbus-codegen
 rm -rf %{buildroot}%{mingw64_libdir}/gdbus-2.0
 sed -i 's|gdbus_codegen=.*|gdbus_codegen=%{_bindir}/gdbus-codegen|g' %{buildroot}%{mingw64_libdir}/pkgconfig/gio-2.0.pc
 
+# Delete installed tests
+rm -rf %{buildroot}%{mingw32_libexecdir}/installed-tests/
+rm -rf %{buildroot}%{mingw64_libexecdir}/installed-tests/
+
 # Drop all .la files
 find %{buildroot} -name "*.la" -delete
 
