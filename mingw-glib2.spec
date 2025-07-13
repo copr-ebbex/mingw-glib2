@@ -298,7 +298,7 @@ find %{buildroot} -name "*.la" -delete
 
 %changelog
 * Sun Jul 13 2025 Sandro Mani <manisandro@gmail.com> - 2.85.1-2
-- Bump release
+- Fix incorrectly installed license file
 
 * Sun Jun 15 2025 Sandro Mani <manisandro@gmail.com> - 2.85.1-1
 - Update to 2.85.1
