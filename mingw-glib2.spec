@@ -2,7 +2,7 @@
 
 Name:           mingw-glib2
 Version:        2.85.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPL-2.0-or-later
@@ -297,6 +297,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Sun Jul 13 2025 Sandro Mani <manisandro@gmail.com> - 2.85.1-2
+- Bump release
+
 * Sun Jun 15 2025 Sandro Mani <manisandro@gmail.com> - 2.85.1-1
 - Update to 2.85.1
 
