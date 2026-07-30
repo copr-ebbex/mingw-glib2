@@ -1,8 +1,8 @@
 %{?mingw_package_header}
 
 Name:           mingw-glib2
-Version:        2.88.2
-Release:        2%{?dist}
+Version:        2.88.3
+Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPL-2.0-or-later
@@ -296,6 +296,9 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Wed Jul 29 2026 Sandro Mani <manisandro@gmail.com> - 2.88.3-1
+- Update to 2.88.3
+
 * Wed Jul 08 2026 Sandro Mani <manisandro@gmail.com> - 2.88.2-2
 - Backport fix for CVE-2026-58016
 
