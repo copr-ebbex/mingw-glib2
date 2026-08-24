@@ -1,10 +1,18 @@
 # Windows on ARM64, clang/lld based.  Must precede %%mingw_package_header.
 %global mingw_build_ucrtarm64 1
+# win32/win64 build with the clang supplement drivers: the qemu-ga MSI ships
+# the glib DLLs and gspawn helpers from clang/compiler-rt toolchain sysroots,
+# where the GNU runtime DLLs do not exist, so nothing shipped there may
+# import them.  GLib is pure C; meson's add_languages('cpp') sanity link runs
+# against g++ through a cpp-only cross file overlay (no libc++ is packaged
+# for these targets).
+%global mingw_toolchain_win32 clang
+%global mingw_toolchain_win64 clang
 %{?mingw_package_header}
 
 Name:           mingw-glib2
 Version:        2.88.4
-Release:        1.1%{?dist}
+Release:        1.2%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPL-2.0-or-later
@@ -26,8 +34,17 @@ BuildRequires:  meson
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 
-BuildRequires:  mingw32-filesystem
-BuildRequires:  mingw32-gcc
+# The win32/win64 clang columns dispatch to the supplement drivers only from
+# 152-1.9 on.  gcc-c++ serves only meson's C++ sanity link (see the toolchain
+# comment above); headers and CRT arrive through it.  compiler-rt and
+# libunwind: the drivers always link -rtlib=compiler-rt -unwindlib=libunwind,
+# and mock installs no weak dependencies.  llvm: the clang cross files
+# compile resources with llvm-windres.
+BuildRequires:  mingw32-filesystem >= 152-1.9
+BuildRequires:  mingw32-clang
+BuildRequires:  mingw32-compiler-rt >= 22.1.8
+BuildRequires:  mingw32-libunwind >= 22.1.8
+BuildRequires:  mingw32-gcc-c++
 BuildRequires:  mingw32-binutils
 BuildRequires:  mingw32-win-iconv
 BuildRequires:  mingw32-gettext
@@ -35,14 +52,18 @@ BuildRequires:  mingw32-libffi
 BuildRequires:  mingw32-pcre2
 BuildRequires:  mingw32-zlib
 
-BuildRequires:  mingw64-filesystem
-BuildRequires:  mingw64-gcc
+BuildRequires:  mingw64-filesystem >= 152-1.9
+BuildRequires:  mingw64-clang
+BuildRequires:  mingw64-compiler-rt >= 22.1.8
+BuildRequires:  mingw64-libunwind >= 22.1.8
+BuildRequires:  mingw64-gcc-c++
 BuildRequires:  mingw64-binutils
 BuildRequires:  mingw64-win-iconv
 BuildRequires:  mingw64-gettext
 BuildRequires:  mingw64-libffi
 BuildRequires:  mingw64-pcre2
 BuildRequires:  mingw64-zlib
+BuildRequires:  llvm
 
 # No gcc for this target: the toolchain is clang, lld and the llvm-* tools.
 # Headers and CRT must be named; the other targets get them through gcc.
@@ -155,6 +176,16 @@ target.
 # ${UCRTARM64_MESON_ARGS} is expanded unquoted.
 UCRTARM64_CFLAGS="%{ucrtarm64_cflags} -Qunused-arguments"
 UCRTARM64_MESON_ARGS="-Dcpp_args=-Qunused-arguments"
+
+# The win32/win64 macro cflags already carry -Qunused-arguments (the clang
+# columns).  meson's add_languages('cpp') needs a C++ compiler that can link,
+# and there is no libc++ for these targets, so a cpp-only cross file overlay
+# points it at g++; a later --cross-file wins per key, everything else stays
+# from the stock clang cross file.  GLib itself compiles no C++.
+printf '[binaries]\ncpp = %%s\n' "'i686-w64-mingw32-g++'" > %{_builddir}/win32-cpp.meson
+printf '[binaries]\ncpp = %%s\n' "'x86_64-w64-mingw32-g++'" > %{_builddir}/win64-cpp.meson
+MINGW32_MESON_ARGS="--cross-file=%{_builddir}/win32-cpp.meson"
+MINGW64_MESON_ARGS="--cross-file=%{_builddir}/win64-cpp.meson"
 
 export MINGW_BUILDDIR_SUFFIX=static
 %mingw_meson --default-library=static
@@ -449,6 +480,54 @@ EOF
 %{ucrtarm64_objdump} -p $armcheck/g.exe | grep -i 'libgio-2.0-0.dll'
 %{ucrtarm64_objdump} -p $armcheck/g.exe | grep -i 'libgobject-2.0-0.dll'
 
+# 8. The win32/win64 DLLs and gspawn helpers are now linked with the clang
+#    supplement drivers, and the qemu-ga MSI ships them from sysroots where
+#    the GNU runtime DLLs do not exist: no libgcc, libssp, libstdc++ or
+#    libunwind import may appear anywhere, and the win32-threads design
+#    holds (no libwinpthread either).  The same consumers link through the
+#    same drivers.
+for t in i686-w64-mingw32 x86_64-w64-mingw32 ; do
+  case $t in
+    i686-*)
+      wbin_rel=%{mingw32_bindir}
+      wlibdir=%{buildroot}%{mingw32_libdir}
+      wincdir=%{buildroot}%{mingw32_includedir}
+      helper=gspawn-win32-helper
+      peformat=pei-i386
+      ;;
+    x86_64-*)
+      wbin_rel=%{mingw64_bindir}
+      wlibdir=%{buildroot}%{mingw64_libdir}
+      wincdir=%{buildroot}%{mingw64_includedir}
+      helper=gspawn-win64-helper
+      peformat=pei-x86-64
+      ;;
+  esac
+  wbindir=%{buildroot}$wbin_rel
+
+  for f in libglib-2.0-0.dll libgobject-2.0-0.dll libgio-2.0-0.dll \
+           libgmodule-2.0-0.dll libgthread-2.0-0.dll \
+           $helper.exe $helper-console.exe ; do
+    $t-objdump -f $wbindir/$f | grep -q "file format $peformat"
+    imports=$($t-objdump -p $wbindir/$f | grep 'DLL Name' || :)
+    echo "$t $f imports: $imports"
+    if echo "$imports" | grep -qiE 'libgcc|libssp|libstdc|libunwind|libwinpthread'; then
+      echo "ERROR: $t $f imports a GNU runtime, unwinder or winpthread DLL" >&2
+      exit 1
+    fi
+  done
+
+  wcflags="-I$wincdir/glib-2.0 -I$wlibdir/glib-2.0/include -I$wincdir"
+  $t-clang $wcflags $armcheck/t.c -L$wlibdir -lglib-2.0 -o $armcheck/t-$t.exe
+  $t-objdump -f $armcheck/t-$t.exe | grep -q "file format $peformat"
+  $t-objdump -p $armcheck/t-$t.exe | grep -i 'libglib-2.0-0.dll'
+
+  $t-clang $wcflags $armcheck/g.c -L$wlibdir \
+      -lgio-2.0 -lgobject-2.0 -lglib-2.0 -o $armcheck/g-$t.exe
+  $t-objdump -f $armcheck/g-$t.exe | grep -q "file format $peformat"
+  $t-objdump -p $armcheck/g-$t.exe | grep -i 'libgio-2.0-0.dll'
+done
+
 rm -rf $armcheck
 
 
@@ -632,6 +711,17 @@ rm -rf $armcheck
 
 
 %changelog
+* Wed Dec 23 2026 Erik Berg <fedora@slipsprogrammor.no> - 2.88.4-1.2
+- Build the win32 and win64 targets with the clang supplement drivers:
+  the qemu-ga MSI ships the glib DLLs and gspawn helpers from
+  clang/compiler-rt toolchain sysroots, where the GNU runtime DLLs do
+  not exist
+- meson's C++ sanity link runs against g++ through a cpp-only cross
+  file overlay; GLib itself compiles no C++
+- New checks assert the x86 DLLs and helpers import no libgcc, libssp,
+  libstdc++, libunwind or libwinpthread, and link glib and gio
+  consumers through the same drivers
+
 * Wed Dec 23 2026 Erik Berg <fedora@slipsprogrammor.no> - 2.88.4-1.1
 - Add glib2 for the Windows on ARM64 target
 
