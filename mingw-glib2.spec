@@ -1,8 +1,10 @@
+# Windows on ARM64, clang/lld based.  Must precede %%mingw_package_header.
+%global mingw_build_ucrtarm64 1
 %{?mingw_package_header}
 
 Name:           mingw-glib2
 Version:        2.90.2
-Release:        1%{?dist}
+Release:        1.1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPL-2.0-or-later
@@ -34,6 +36,32 @@ BuildRequires:  mingw64-gettext
 BuildRequires:  mingw64-libffi
 BuildRequires:  mingw64-pcre2
 BuildRequires:  mingw64-zlib
+
+# No gcc for this target: the toolchain is clang, lld and the llvm-* tools.
+# Headers and CRT must be named; the other targets get them through gcc.
+BuildRequires:  ucrtarm64-filesystem >= 152
+BuildRequires:  ucrtarm64-clang
+BuildRequires:  ucrtarm64-llvm-tools
+BuildRequires:  ucrtarm64-headers
+BuildRequires:  ucrtarm64-crt
+# The drivers always link -rtlib=compiler-rt (__chkstk lives there) and
+# -unwindlib=libunwind; libunwind only arrives through ucrtarm64-clang's
+# Recommends chain, and mock installs no weak dependencies.
+BuildRequires:  ucrtarm64-compiler-rt >= 22.1.8
+BuildRequires:  ucrtarm64-libunwind >= 22.1.8
+# GLib's meson.build calls add_languages('cpp'), so meson runs a C++ sanity
+# link; clang++ always passes -stdlib=libc++, which is only a Recommends of
+# ucrtarm64-clang.
+BuildRequires:  ucrtarm64-libcxx >= 22.1.8
+# The library layer, the same set the mingw32/mingw64 lines above ask for.
+# win-iconv ships no .pc; it is needed because libintl imports iconv.dll.
+BuildRequires:  ucrtarm64-win-iconv
+BuildRequires:  ucrtarm64-gettext
+BuildRequires:  ucrtarm64-libffi
+BuildRequires:  ucrtarm64-pcre2
+BuildRequires:  ucrtarm64-zlib
+# No ucrtarm64-winpthreads: GLib uses the win32 threading primitives natively
+# on Windows, and %%check asserts the DLLs do not import libwinpthread-1.dll.
 
 # Native version required for msgfmt use in build
 BuildRequires:  gettext
@@ -85,6 +113,24 @@ Requires:       mingw64-gettext-static
 %description -n mingw64-glib2-static
 Static version of the MinGW Windows GLib2 library.
 
+# Windows on ARM64
+%package -n ucrtarm64-glib2
+Summary:        MinGW Windows Glib2 library for the Windows on ARM64 target
+# glib-genmarshal and glib-mkenums are written in Python
+Requires:       python3
+
+%description -n ucrtarm64-glib2
+MinGW Windows Glib2 library for the Windows on ARM64 target.
+
+%package -n ucrtarm64-glib2-static
+Summary:        Static version of the MinGW Windows GLib2 library
+Requires:       ucrtarm64-glib2 = %{version}-%{release}
+Requires:       ucrtarm64-gettext-static
+
+%description -n ucrtarm64-glib2-static
+Static version of the MinGW Windows GLib2 library for the Windows on ARM64
+target.
+
 
 %{?mingw_debug_package}
 
@@ -93,6 +139,16 @@ Static version of the MinGW Windows GLib2 library.
 %autosetup -p1 -n glib-%{version}
 
 %build
+# -Qunused-arguments for ucrtarm64 only: the drivers' link-only
+# -rtlib/-unwindlib flags trip meson's -Werror=unused-command-line-argument,
+# and every compiler probe answers NO/-1.  It must be this spelling (a driver
+# option that wins regardless of position; meson appends its own -Werror
+# last), and it must be repeated as -Dcpp_args because %%ucrtarm64_meson never
+# exports CXXFLAGS.  -Dcpp_args must stay a single space-free argument:
+# ${UCRTARM64_MESON_ARGS} is expanded unquoted.
+UCRTARM64_CFLAGS="%{ucrtarm64_cflags} -Qunused-arguments"
+UCRTARM64_MESON_ARGS="-Dcpp_args=-Qunused-arguments"
+
 export MINGW_BUILDDIR_SUFFIX=static
 %mingw_meson --default-library=static
 %mingw_ninja
@@ -130,10 +186,12 @@ export MINGW_BUILDDIR_SUFFIX=shared
 # Drop the folder which was temporary used for installing the static bits
 rm -f %{buildroot}/%{mingw32_libdir}/charset.alias
 rm -f %{buildroot}/%{mingw64_libdir}/charset.alias
+rm -f %{buildroot}/%{ucrtarm64_libdir}/charset.alias
 
 # Drop the GDB helper files as we can't use the native Fedora GDB to debug Win32 programs
 rm -rf %{buildroot}%{mingw32_datadir}/gdb
 rm -rf %{buildroot}%{mingw64_datadir}/gdb
+rm -rf %{buildroot}%{ucrtarm64_datadir}/gdb
 
 # Remove the gtk-doc documentation and manpages which duplicate Fedora native
 rm -rf %{buildroot}%{mingw32_mandir}
@@ -142,13 +200,18 @@ rm -rf %{buildroot}%{mingw32_datadir}/gtk-doc
 rm -rf %{buildroot}%{mingw64_mandir}
 rm -rf %{buildroot}%{mingw64_datadir}/gtk-doc
 
+rm -rf %{buildroot}%{ucrtarm64_mandir}
+rm -rf %{buildroot}%{ucrtarm64_datadir}/gtk-doc
+
 # Bash-completion files aren't interesting for mingw
 rm -rf %{buildroot}%{mingw32_datadir}/bash-completion
 rm -rf %{buildroot}%{mingw64_datadir}/bash-completion
+rm -rf %{buildroot}%{ucrtarm64_datadir}/bash-completion
 
 # The .def files are also of no use to other binaries
 rm -f %{buildroot}%{mingw32_libdir}/*.def
 rm -f %{buildroot}%{mingw64_libdir}/*.def
+rm -f %{buildroot}%{ucrtarm64_libdir}/*.def
 
 # The gdbus-codegen pieces are already in the native glib2 package
 rm -f %{buildroot}%{mingw32_bindir}/gdbus-codegen
@@ -159,9 +222,18 @@ rm -f %{buildroot}%{mingw64_bindir}/gdbus-codegen
 rm -rf %{buildroot}%{mingw64_libdir}/gdbus-2.0
 sed -i 's|gdbus_codegen=.*|gdbus_codegen=%{_bindir}/gdbus-codegen|g' %{buildroot}%{mingw64_libdir}/pkgconfig/gio-2.0.pc
 
+rm -f %{buildroot}%{ucrtarm64_bindir}/gdbus-codegen
+rm -rf %{buildroot}%{ucrtarm64_libdir}/gdbus-2.0
+sed -i 's|gdbus_codegen=.*|gdbus_codegen=%{_bindir}/gdbus-codegen|g' %{buildroot}%{ucrtarm64_libdir}/pkgconfig/gio-2.0.pc
+# The sed must have matched: a silent no-op leaves gio-2.0.pc pointing at the
+# cross gdbus-codegen deleted above.
+grep -q '^gdbus_codegen=%{_bindir}/gdbus-codegen$' \
+    %{buildroot}%{ucrtarm64_libdir}/pkgconfig/gio-2.0.pc
+
 # Delete installed tests
 rm -rf %{buildroot}%{mingw32_libexecdir}/installed-tests/
 rm -rf %{buildroot}%{mingw64_libexecdir}/installed-tests/
+rm -rf %{buildroot}%{ucrtarm64_libexecdir}/installed-tests/
 
 # Drop all .la files
 find %{buildroot} -name "*.la" -delete
@@ -174,6 +246,203 @@ find %{buildroot} -name "*.la" -delete
 %py_byte_compile %{__python3} %{buildroot}%{mingw32_datadir}/glib-2.0/codegen
 %py_byte_compile %{__python3} %{buildroot}%{mingw64_datadir}/glib-2.0/gdb
 %py_byte_compile %{__python3} %{buildroot}%{mingw64_datadir}/glib-2.0/codegen
+%py_byte_compile %{__python3} %{buildroot}%{ucrtarm64_datadir}/glib-2.0/gdb
+%py_byte_compile %{__python3} %{buildroot}%{ucrtarm64_datadir}/glib-2.0/codegen
+
+
+%check
+# Verify the ucrtarm64 output with the llvm-* tools only: GNU nm/ar/objdump
+# silently mis-read AArch64 PE/COFF.  %%check runs after the BRP passes.
+
+# 1. What meson decided for this target: printed for the build log, then
+#    asserted.  meson's summary block is the tail of meson-log.txt.
+mlog=build_ucrtarm64shared/meson-logs/meson-log.txt
+summary=$(sed -n '/^glib %{version}$/,$p' $mlog)
+echo "=== ucrtarm64 meson configuration summary ==="
+echo "$summary"
+test -n "$summary"
+
+# How the external dependencies resolved.  intl is the interesting one: gettext
+# ships libintl.dll.a with no .pc file at all, so meson finds it through its
+# builtin 'intl' dependency -- cc.find_library('intl') plus an ngettext link
+# probe -- rather than through pkg-config.  Had that failed, glib would have
+# quietly fallen back to its bundled proxy-libintl subproject and shipped a stub
+# gettext instead of linking ours, so the fallback is asserted absent.  iconv
+# gets no line at all here by design: on Windows glib compiles its own
+# win_iconv.c instead of linking any iconv library (meson.build sets
+# libiconv = [] for host_system == 'windows').
+echo "=== ucrtarm64 dependency resolution ==="
+grep -E 'Run-time dependency (intl|libpcre2-8|zlib|libffi) found|with dependency intl' $mlog || :
+grep -q 'Run-time dependency intl found: YES' $mlog
+grep -q 'Run-time dependency libpcre2-8 found: YES' $mlog
+grep -q 'Run-time dependency zlib found: YES' $mlog
+grep -q 'Run-time dependency libffi found: YES' $mlog
+! grep -q 'proxy-libintl' $mlog
+
+# GLib implements its threading with the win32 primitives on Windows
+# (meson.build takes threads_implementation = 'win32' for host_system ==
+# 'windows'), so nothing here may pull in winpthreads.  If the posix branch were
+# ever taken instead, glibconfig.h would say POSIX and every downstream binary
+# would grow a libwinpthread-1.dll runtime dependency.
+gc=%{buildroot}%{ucrtarm64_libdir}/glib-2.0/include/glibconfig.h
+grep -q '#define G_THREADS_IMPL_WIN32' $gc
+! grep -q '#define G_THREADS_IMPL_POSIX' $gc
+# ... and the same file for mingw64, which proves the greps above match the
+# spelling glibconfig.h really uses rather than passing on a typo.
+grep -q '#define G_THREADS_IMPL_WIN32' \
+    %{buildroot}%{mingw64_libdir}/glib-2.0/include/glibconfig.h
+
+# 2. Every PE this target ships is a Windows ARM64 one, the DLL set is the set
+#    the mingw32/mingw64 subpackages ship, and the debug info really was split
+#    out.  With only %%mingw_package_header and no %%mingw_debug_package rpm
+#    skips mingw-find-debuginfo.sh entirely and every DLL ships unstripped with
+#    no -debuginfo subpackage at all -- silently.
+for d in libglib-2.0-0.dll libgobject-2.0-0.dll libgio-2.0-0.dll \
+         libgmodule-2.0-0.dll libgthread-2.0-0.dll \
+         libgirepository-2.0-0.dll ; do
+    test -f %{buildroot}%{ucrtarm64_bindir}/$d
+done
+for f in %{buildroot}%{ucrtarm64_bindir}/*.dll %{buildroot}%{ucrtarm64_bindir}/*.exe ; do
+    %{ucrtarm64_objdump} -f "$f" | grep -q 'file format coff-arm64'
+    %{ucrtarm64_objdump} -h "$f" | grep -q 'gnu_debuglink'
+    test -f %{buildroot}%{_prefix}/lib/debug"${f#%{buildroot}}".debug
+done
+
+# 3. Threading, asserted on the shipped binaries and not just on the config
+#    header: no DLL or EXE of this target may import libwinpthread-1.dll.
+#    Capture the imports first: in a pipeline under "!" a crashed objdump
+#    would count as "pattern absent" and pass.
+for f in %{buildroot}%{ucrtarm64_bindir}/*.dll %{buildroot}%{ucrtarm64_bindir}/*.exe ; do
+    imports=$(%{ucrtarm64_objdump} -p "$f")
+    if echo "$imports" | grep -qi 'libwinpthread'; then
+        echo "ERROR: $f imports libwinpthread" >&2
+        exit 1
+    fi
+done
+# ... and the import listing really does list DLL names.
+%{ucrtarm64_objdump} -p %{buildroot}%{ucrtarm64_bindir}/libglib-2.0-0.dll \
+    | grep -i 'kernel32.dll'
+
+# 4. Every shipped archive -- static and import alike -- still carries its ar
+#    symbol index, and its members are ARM64 COFF.
+for a in %{buildroot}%{ucrtarm64_libdir}/*.a ; do
+    magic=$(od -A n -t x1 -N 10 "$a" | tr -d ' \n')
+    n=$(%{ucrtarm64_nm} --print-armap "$a" | grep -c ' in ' || :)
+    echo "archive $a: header $magic, $n indexed symbols"
+    test "$magic" = "213c617263683e0a2f20"
+    test "$n" -gt 0
+    %{ucrtarm64_objdump} -f "$a" | grep -q 'file format coff-arm64'
+    ! %{ucrtarm64_objdump} -f "$a" \
+        | grep -E 'file format (coff-i386|coff-x86-64|elf)'
+done
+# ... and libglib in particular resolves the entry point everything downstream
+# calls, in both the import library and the static library.
+for a in %{buildroot}%{ucrtarm64_libdir}/libglib-2.0.dll.a \
+         %{buildroot}%{ucrtarm64_libdir}/libglib-2.0.a ; do
+    %{ucrtarm64_nm} --print-armap "$a" \
+        | awk '$1 == "g_main_loop_new" && $2 == "in" { found = 1 } END { exit !found }'
+done
+
+# 5. Link tests: real consumers -- which is what qemu-ga is -- compiled and
+#    linked against exactly what is about to be packaged, through
+#    ucrtarm64-pkg-config.  The executables cannot be run here, so only the
+#    link, the resulting file format and the imports are checked.  The .pc files
+#    name the sysroot, which has no glib in it at all, so the buildroot include
+#    and library paths are put in front of whatever pkg-config emits; pkg-config
+#    failing to find the file would abort under set -e.
+armcheck=%{_builddir}/ucrtarm64-glib2-check
+rm -rf $armcheck
+mkdir -p $armcheck
+# PKG_CONFIG_LIBDIR, not PKG_CONFIG_PATH: the search path must be exactly
+# these two, buildroot first (this build's files) and the sysroot second
+# (gio-2.0.pc pulls libffi/pcre2/zlib through Requires.private).
+export PKG_CONFIG_LIBDIR=%{buildroot}%{ucrtarm64_libdir}/pkgconfig:%{ucrtarm64_libdir}/pkgconfig
+
+# %%ucrtarm64_pkg_config carries a literal "$@", which is empty in a %%check
+# scriptlet; call the wrapper the other specs use instead.
+pkgcfg=ucrtarm64-pkg-config
+
+v=$($pkgcfg --modversion glib-2.0)
+echo "ucrtarm64-pkg-config --modversion glib-2.0 = $v"
+test "$v" = "%{version}"
+# qemu-ga asks for glib-2.0 >= 2.66; make sure the version comparison it will
+# run answers yes here.
+$pkgcfg --atleast-version=2.66 glib-2.0
+
+glib_cflags=$($pkgcfg --cflags glib-2.0)
+glib_libs=$($pkgcfg --libs glib-2.0)
+gio_cflags=$($pkgcfg --cflags gio-2.0)
+gio_libs=$($pkgcfg --libs gio-2.0)
+echo "glib-2.0 cflags: [$glib_cflags]"
+echo "glib-2.0 libs:   [$glib_libs]"
+echo "gio-2.0 cflags:  [$gio_cflags]"
+echo "gio-2.0 libs:    [$gio_libs]"
+echo "$glib_libs" | grep -q -- '-lglib-2.0'
+echo "$gio_libs" | grep -q -- '-lgio-2.0'
+
+buildroot_cflags="-I%{buildroot}%{ucrtarm64_includedir}/glib-2.0 -I%{buildroot}%{ucrtarm64_libdir}/glib-2.0/include -I%{buildroot}%{ucrtarm64_includedir}"
+
+cat > $armcheck/t.c <<'EOF'
+#include <glib.h>
+
+static gpointer worker (gpointer data)
+{
+  g_main_loop_quit ((GMainLoop *) data);
+  return NULL;
+}
+
+int main (void)
+{
+  GMainLoop *loop;
+  GHashTable *h;
+  GThread *t;
+
+  h = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+  g_hash_table_insert (h, g_strdup ("k"), (gpointer) "v");
+  if (g_hash_table_size (h) != 1)
+    return 1;
+  g_hash_table_unref (h);
+
+  loop = g_main_loop_new (NULL, FALSE);
+  t = g_thread_new ("worker", worker, loop);
+  g_main_loop_run (loop);
+  g_thread_join (t);
+  g_main_loop_unref (loop);
+  return 0;
+}
+EOF
+%{ucrtarm64_cc} $buildroot_cflags $glib_cflags $armcheck/t.c \
+    -L%{buildroot}%{ucrtarm64_libdir} $glib_libs -o $armcheck/t.exe
+%{ucrtarm64_objdump} -f $armcheck/t.exe
+%{ucrtarm64_objdump} -f $armcheck/t.exe | grep -q 'file format coff-arm64'
+%{ucrtarm64_objdump} -p $armcheck/t.exe | grep -i 'libglib-2.0-0.dll'
+! %{ucrtarm64_objdump} -p $armcheck/t.exe | grep -i 'libwinpthread'
+
+cat > $armcheck/g.c <<'EOF'
+#include <gio/gio.h>
+
+int main (void)
+{
+  GFile *f;
+  char *base;
+  int ok;
+
+  f = g_file_new_for_path ("C:\\Windows\\win.ini");
+  base = g_file_get_basename (f);
+  ok = g_str_equal (base, "win.ini");
+  g_free (base);
+  g_object_unref (f);
+  return ok ? 0 : 1;
+}
+EOF
+%{ucrtarm64_cc} $buildroot_cflags $gio_cflags $armcheck/g.c \
+    -L%{buildroot}%{ucrtarm64_libdir} $gio_libs -o $armcheck/g.exe
+%{ucrtarm64_objdump} -f $armcheck/g.exe
+%{ucrtarm64_objdump} -f $armcheck/g.exe | grep -q 'file format coff-arm64'
+%{ucrtarm64_objdump} -p $armcheck/g.exe | grep -i 'libgio-2.0-0.dll'
+%{ucrtarm64_objdump} -p $armcheck/g.exe | grep -i 'libgobject-2.0-0.dll'
+
+rm -rf $armcheck
 
 
 # Win32
@@ -292,8 +561,73 @@ find %{buildroot} -name "*.la" -delete
 %{mingw64_libdir}/libgobject-2.0.a
 %{mingw64_libdir}/libgthread-2.0.a
 
+# Windows on ARM64
+# The spawn helper is named after the pointer size, not the architecture:
+# glib/meson.build installs gspawn-win32-helper only for cpu_family() == 'x86'
+# and gspawn-win64-helper for everything else, so this target ships the same
+# names the win64 one does.
+%files -n ucrtarm64-glib2 -f ucrtarm64-glib20.lang
+%license LICENSES/LGPL-2.1-or-later.txt
+%{ucrtarm64_bindir}/gdbus.exe
+%{ucrtarm64_bindir}/gi-compile-repository.exe
+%{ucrtarm64_bindir}/gi-decompile-typelib.exe
+%{ucrtarm64_bindir}/gi-inspect-typelib.exe
+%{ucrtarm64_bindir}/gio.exe
+%{ucrtarm64_bindir}/gio-querymodules.exe
+%{ucrtarm64_bindir}/glib-compile-resources.exe
+%{ucrtarm64_bindir}/glib-compile-schemas.exe
+%{ucrtarm64_bindir}/glib-genmarshal
+%{ucrtarm64_bindir}/glib-gettextize
+%{ucrtarm64_bindir}/glib-mkenums
+%{ucrtarm64_bindir}/gobject-query.exe
+%{ucrtarm64_bindir}/gresource.exe
+%{ucrtarm64_bindir}/gsettings.exe
+%{ucrtarm64_bindir}/gspawn-win64-helper-console.exe
+%{ucrtarm64_bindir}/gspawn-win64-helper.exe
+%{ucrtarm64_bindir}/gtester-report
+%{ucrtarm64_bindir}/libgio-2.0-0.dll
+%{ucrtarm64_bindir}/libglib-2.0-0.dll
+%{ucrtarm64_bindir}/libgmodule-2.0-0.dll
+%{ucrtarm64_bindir}/libgobject-2.0-0.dll
+%{ucrtarm64_bindir}/libgirepository-2.0-0.dll
+%{ucrtarm64_bindir}/libgthread-2.0-0.dll
+%{ucrtarm64_includedir}/glib-2.0/
+%{ucrtarm64_includedir}/gio-win32-2.0/
+%{ucrtarm64_libdir}/glib-2.0/
+%{ucrtarm64_libdir}/libgio-2.0.dll.a
+%{ucrtarm64_libdir}/libglib-2.0.dll.a
+%{ucrtarm64_libdir}/libgmodule-2.0.dll.a
+%{ucrtarm64_libdir}/libgobject-2.0.dll.a
+%{ucrtarm64_libdir}/libgirepository-2.0.dll.a
+%{ucrtarm64_libdir}/libgthread-2.0.dll.a
+%{ucrtarm64_libdir}/pkgconfig/gio-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/gio-windows-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/girepository-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/glib-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/gmodule-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/gmodule-export-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/gmodule-no-export-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/gobject-2.0.pc
+%{ucrtarm64_libdir}/pkgconfig/gthread-2.0.pc
+%{ucrtarm64_datadir}/aclocal/glib-2.0.m4
+%{ucrtarm64_datadir}/aclocal/glib-gettext.m4
+%{ucrtarm64_datadir}/aclocal/gsettings.m4
+%{ucrtarm64_datadir}/gettext/its/
+%{ucrtarm64_datadir}/glib-2.0/
+
+%files -n ucrtarm64-glib2-static
+%{ucrtarm64_libdir}/libgio-2.0.a
+%{ucrtarm64_libdir}/libgirepository-2.0.a
+%{ucrtarm64_libdir}/libglib-2.0.a
+%{ucrtarm64_libdir}/libgmodule-2.0.a
+%{ucrtarm64_libdir}/libgobject-2.0.a
+%{ucrtarm64_libdir}/libgthread-2.0.a
+
 
 %changelog
+* Fri Dec 18 2026 Erik Berg <fedora@slipsprogrammor.no> - 2.90.2-1.1
+- Add glib2 for the Windows on ARM64 target
+
 * Sun Dec 06 2026 Sandro Mani <manisandro@gmail.com> - 2.90.2-1
 - Update to 2.90.2
 
