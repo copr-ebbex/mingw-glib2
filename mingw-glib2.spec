@@ -12,7 +12,7 @@
 
 Name:           mingw-glib2
 Version:        2.90.2
-Release:        1.2%{?dist}
+Release:        1.3%{?dist}
 Summary:        MinGW Windows GLib2 library
 
 License:        LGPL-2.0-or-later
@@ -387,12 +387,20 @@ mkdir -p $armcheck
 # PKG_CONFIG_LIBDIR, not PKG_CONFIG_PATH: the search path must be exactly
 # these two, buildroot first (this build's files) and the sysroot second
 # (gio-2.0.pc pulls libffi/pcre2/zlib through Requires.private).
+# rpm's build preamble exports PKG_CONFIG_PATH with the native
+# /usr/lib64/pkgconfig in it, and pkgconf searches PKG_CONFIG_PATH before
+# PKG_CONFIG_LIBDIR: left set, every lookup below reads the native glib.
+unset PKG_CONFIG_PATH
 export PKG_CONFIG_LIBDIR=%{buildroot}%{ucrtarm64_libdir}/pkgconfig:%{ucrtarm64_libdir}/pkgconfig
 
 # %%ucrtarm64_pkg_config carries a literal "$@", which is empty in a %%check
 # scriptlet; call the wrapper the other specs use instead.
 pkgcfg=ucrtarm64-pkg-config
 
+# Positive control: the .pc that answers must be this build's.
+d=$($pkgcfg --variable=pcfiledir glib-2.0)
+echo "glib-2.0.pc found in $d"
+test "$d" = "%{buildroot}%{ucrtarm64_libdir}/pkgconfig"
 v=$($pkgcfg --modversion glib-2.0)
 echo "ucrtarm64-pkg-config --modversion glib-2.0 = $v"
 test "$v" = "%{version}"
@@ -704,6 +712,12 @@ rm -rf $armcheck
 
 
 %changelog
+* Fri Dec 18 2026 Erik Berg <fedora@slipsprogrammor.no> - 2.90.2-1.3
+- Unset PKG_CONFIG_PATH in the ucrtarm64 %%check: rpm exports it with the
+  native pkgconfig dirs, which pkgconf searches before PKG_CONFIG_LIBDIR,
+  so the checks read the native glib-2.0.pc; assert the buildroot copy
+  answers
+
 * Fri Dec 18 2026 Erik Berg <fedora@slipsprogrammor.no> - 2.90.2-1.2
 - Build the win32 and win64 targets with the clang supplement drivers:
   the qemu-ga MSI ships the glib DLLs and gspawn helpers from
