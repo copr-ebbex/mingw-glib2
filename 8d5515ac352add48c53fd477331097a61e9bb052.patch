@@ -1,6 +1,6 @@
-diff -rupN --no-dereference glib-2.88.3/fuzzing/fuzz_dbus_node_info_new_for_xml.c glib-2.88.3-new/fuzzing/fuzz_dbus_node_info_new_for_xml.c
---- glib-2.88.3/fuzzing/fuzz_dbus_node_info_new_for_xml.c	1970-01-01 01:00:00.000000000 +0100
-+++ glib-2.88.3-new/fuzzing/fuzz_dbus_node_info_new_for_xml.c	2026-07-29 19:28:46.586080445 +0200
+diff -rupN --no-dereference glib-2.88.4/fuzzing/fuzz_dbus_node_info_new_for_xml.c glib-2.88.4-new/fuzzing/fuzz_dbus_node_info_new_for_xml.c
+--- glib-2.88.4/fuzzing/fuzz_dbus_node_info_new_for_xml.c	1970-01-01 01:00:00.000000000 +0100
++++ glib-2.88.4-new/fuzzing/fuzz_dbus_node_info_new_for_xml.c	2026-12-20 11:54:51.783010297 +0100
 @@ -0,0 +1,42 @@
 +/*
 + * Copyright 2026 Philip Withnall
@@ -44,9 +44,9 @@ diff -rupN --no-dereference glib-2.88.3/fuzzing/fuzz_dbus_node_info_new_for_xml.
 +
 +  return 0;
 +}
-diff -rupN --no-dereference glib-2.88.3/fuzzing/meson.build glib-2.88.3-new/fuzzing/meson.build
---- glib-2.88.3/fuzzing/meson.build	2026-07-29 15:17:36.000000000 +0200
-+++ glib-2.88.3-new/fuzzing/meson.build	2026-07-29 19:28:46.586249655 +0200
+diff -rupN --no-dereference glib-2.88.4/fuzzing/meson.build glib-2.88.4-new/fuzzing/meson.build
+--- glib-2.88.4/fuzzing/meson.build	2026-10-08 12:42:12.000000000 +0200
++++ glib-2.88.4-new/fuzzing/meson.build	2026-12-20 11:54:51.783234316 +0100
 @@ -25,6 +25,7 @@ fuzz_targets = [
    'fuzz_date_parse',
    'fuzz_date_time_new_from_iso8601',
@@ -55,9 +55,9 @@ diff -rupN --no-dereference glib-2.88.3/fuzzing/meson.build glib-2.88.3-new/fuzz
    'fuzz_filename_from_uri',
    'fuzz_filename_to_uri',
    'fuzz_get_locale_variants',
-diff -rupN --no-dereference glib-2.88.3/gio/gdbusintrospection.c glib-2.88.3-new/gio/gdbusintrospection.c
---- glib-2.88.3/gio/gdbusintrospection.c	2026-07-29 15:17:36.000000000 +0200
-+++ glib-2.88.3-new/gio/gdbusintrospection.c	2026-07-29 19:28:46.586700861 +0200
+diff -rupN --no-dereference glib-2.88.4/gio/gdbusintrospection.c glib-2.88.4-new/gio/gdbusintrospection.c
+--- glib-2.88.4/gio/gdbusintrospection.c	2026-10-08 12:42:12.000000000 +0200
++++ glib-2.88.4-new/gio/gdbusintrospection.c	2026-12-20 11:54:51.783657384 +0100
 @@ -1096,6 +1096,7 @@ parse_data_get_annotation (ParseData *da
  {
    if (create_new)
@@ -131,9 +131,9 @@ diff -rupN --no-dereference glib-2.88.3/gio/gdbusintrospection.c glib-2.88.3-new
          {
            g_set_error_literal (error,
                                 G_MARKUP_ERROR,
-diff -rupN --no-dereference glib-2.88.3/gio/tests/gdbus-introspection.c glib-2.88.3-new/gio/tests/gdbus-introspection.c
---- glib-2.88.3/gio/tests/gdbus-introspection.c	2026-07-29 15:17:36.000000000 +0200
-+++ glib-2.88.3-new/gio/tests/gdbus-introspection.c	2026-07-29 19:28:46.587146635 +0200
+diff -rupN --no-dereference glib-2.88.4/gio/tests/gdbus-introspection.c glib-2.88.4-new/gio/tests/gdbus-introspection.c
+--- glib-2.88.4/gio/tests/gdbus-introspection.c	2026-10-08 12:42:12.000000000 +0200
++++ glib-2.88.4-new/gio/tests/gdbus-introspection.c	2026-12-20 11:54:51.784010319 +0100
 @@ -300,6 +300,38 @@ test_extra_data (void)
    g_dbus_node_info_unref (info);
  }

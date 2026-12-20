@@ -1,7 +1,7 @@
 %{?mingw_package_header}
 
 Name:           mingw-glib2
-Version:        2.88.3
+Version:        2.88.4
 Release:        1%{?dist}
 Summary:        MinGW Windows GLib2 library
 
@@ -12,6 +12,10 @@ URL:            http://www.gtk.org
 Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%{version}.tar.xz
 # Backport fix for CVE-2026-58016
 Patch0:         https://gitlab.gnome.org/GNOME/glib/-/commit/8d5515ac352add48c53fd477331097a61e9bb052.patch
+# Backport fix for CVE-2026-140063
+Patch1:         https://gitlab.gnome.org/GNOME/glib/-/commit/ab3f712165bd12475ef3fe37d4bb38881e1c43f7.patch
+# Backport fix for CVE-2026-86469
+Patch2:         https://gitlab.gnome.org/GNOME/glib/-/commit/375b6994c7dddbd7e2221c6ea88cd65475236d7f.patch
 
 BuildArch:      noarch
 
@@ -296,6 +300,10 @@ find %{buildroot} -name "*.la" -delete
 
 
 %changelog
+* Sun Dec 20 2026 Sandro Mani <manisandro@gmail.com> - 2.88.4-1
+- Update to 2.88.4
+- Backport fix for CVE-2026-140063, CVE-2026-86469
+
 * Wed Jul 29 2026 Sandro Mani <manisandro@gmail.com> - 2.88.3-1
 - Update to 2.88.3
 
