@@ -1,6 +1,6 @@
 diff -rupN --no-dereference glib-2.88.4/gio/glocalfileoutputstream.c glib-2.88.4-new/gio/glocalfileoutputstream.c
 --- glib-2.88.4/gio/glocalfileoutputstream.c	2026-10-08 12:42:12.000000000 +0200
-+++ glib-2.88.4-new/gio/glocalfileoutputstream.c	2026-12-20 11:54:52.060016341 +0100
++++ glib-2.88.4-new/gio/glocalfileoutputstream.c	2026-12-20 12:30:45.641758190 +0100
 @@ -1025,37 +1025,49 @@ handle_overwrite_open (const char    *fi
     * tmp file to the original name. This is fast but doesn't work
     * when the file is a link (hard or symbolic) or when we can't
@@ -154,7 +154,7 @@ diff -rupN --no-dereference glib-2.88.4/gio/glocalfileoutputstream.c glib-2.88.4
  error:
 diff -rupN --no-dereference glib-2.88.4/gio/tests/file.c glib-2.88.4-new/gio/tests/file.c
 --- glib-2.88.4/gio/tests/file.c	2026-10-08 12:42:12.000000000 +0200
-+++ glib-2.88.4-new/gio/tests/file.c	2026-12-20 11:54:52.060589252 +0100
++++ glib-2.88.4-new/gio/tests/file.c	2026-12-20 12:30:45.642415041 +0100
 @@ -1954,15 +1954,15 @@ test_replace (gconstpointer test_data)
        },
  

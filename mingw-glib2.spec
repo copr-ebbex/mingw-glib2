@@ -13,9 +13,10 @@ Source0:        http://download.gnome.org/sources/glib/%{release_version}/glib-%
 # Backport fix for CVE-2026-58016
 Patch0:         https://gitlab.gnome.org/GNOME/glib/-/commit/8d5515ac352add48c53fd477331097a61e9bb052.patch
 # Backport fix for CVE-2026-140063
-Patch1:         https://gitlab.gnome.org/GNOME/glib/-/commit/ab3f712165bd12475ef3fe37d4bb38881e1c43f7.patch
+Patch1:         https://gitlab.gnome.org/GNOME/glib/-/commit/ae6cf7da99085885f2e1b45307603d3e67c5aedf.patch
+Patch2:         https://gitlab.gnome.org/GNOME/glib/-/commit/ab3f712165bd12475ef3fe37d4bb38881e1c43f7.patch
 # Backport fix for CVE-2026-86469
-Patch2:         https://gitlab.gnome.org/GNOME/glib/-/commit/375b6994c7dddbd7e2221c6ea88cd65475236d7f.patch
+Patch3:         https://gitlab.gnome.org/GNOME/glib/-/commit/375b6994c7dddbd7e2221c6ea88cd65475236d7f.patch
 
 BuildArch:      noarch
 

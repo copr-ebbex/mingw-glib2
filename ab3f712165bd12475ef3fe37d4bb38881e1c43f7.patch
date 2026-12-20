@@ -1,7 +1,7 @@
 diff -rupN --no-dereference glib-2.88.4/gio/gdbusprivate.c glib-2.88.4-new/gio/gdbusprivate.c
---- glib-2.88.4/gio/gdbusprivate.c	2026-10-08 12:42:12.000000000 +0200
-+++ glib-2.88.4-new/gio/gdbusprivate.c	2026-12-20 11:54:51.923706284 +0100
-@@ -842,9 +842,28 @@ _g_dbus_worker_do_read_unlocked (GDBusWo
+--- glib-2.88.4/gio/gdbusprivate.c	2026-12-20 12:30:45.469593889 +0100
++++ glib-2.88.4-new/gio/gdbusprivate.c	2026-12-20 12:30:45.474410396 +0100
+@@ -887,9 +887,28 @@ _g_dbus_worker_do_read_unlocked (GDBusWo
    /* ensure we have a (big enough) buffer */
    if (worker->read_buffer == NULL || worker->read_buffer_bytes_wanted > worker->read_buffer_allocated_size)
      {
